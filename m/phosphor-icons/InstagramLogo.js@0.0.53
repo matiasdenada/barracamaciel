@@ -1,0 +1,8 @@
+/*
+ * InstagramLogo (phosphor-icons/InstagramLogo@0.0.53)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "https://www.barracamaciel.com/modules/wGPkVi78OBaBdQPbmTaL/eAcYnPLyRKa6AVkUHxeM/InstagramLogo.js"
+export { default } from "https://www.barracamaciel.com/modules/wGPkVi78OBaBdQPbmTaL/eAcYnPLyRKa6AVkUHxeM/InstagramLogo.js"

@@ -1,0 +1,8 @@
+/*
+ * ArrowRight (phosphor-icons/ArrowRight@0.0.53)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "https://www.barracamaciel.com/modules/K3PeUzM4qhL5IiaYcDem/fnIpxnXSBxP70fE0qfoc/ArrowRight.js"
+export { default } from "https://www.barracamaciel.com/modules/K3PeUzM4qhL5IiaYcDem/fnIpxnXSBxP70fE0qfoc/ArrowRight.js"

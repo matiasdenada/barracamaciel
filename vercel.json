@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "functions": {
+    "api/cms.js": {
+      "includeFiles": "cms/**"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled)/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/m/(.*)$",
+      "headers": {
+        "Content-Type": "text/javascript; charset=utf-8"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/cms/(.*)$",
+      "has": [
+        {
+          "type": "query",
+          "key": "range"
+        }
+      ],
+      "dest": "/api/cms?path=$1"
+    },
+    {
+      "src": "^/images/([^/]+)$",
+      "has": [
+        {
+          "type": "query",
+          "key": "scale-down-to",
+          "value": "(?<size>512|1024|2048|4096)"
+        }
+      ],
+      "dest": "/_scaled/$size/$1"
+    }
+  ]
+}

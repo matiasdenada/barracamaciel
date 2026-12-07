@@ -1,0 +1,8 @@
+/*
+ * Phone (phosphor-icons/Phone@0.0.53)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "https://www.barracamaciel.com/modules/HGcsl9l1JIM0VWeMI8bx/NWuYlC0lzQMrKnRnKDQQ/Phone.js"
+export { default } from "https://www.barracamaciel.com/modules/HGcsl9l1JIM0VWeMI8bx/NWuYlC0lzQMrKnRnKDQQ/Phone.js"
