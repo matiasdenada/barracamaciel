@@ -4,5 +4,5 @@
  * Learn More: https://www.framer.com/asset-urls
  */
 
-export * from "https://www.barracamaciel.com/modules/pAPybqjzq0xO5FC0Zr2Q/Mf2a5PmCztkY3FXqoGVT/ArrowUp.js"
-export { default } from "https://www.barracamaciel.com/modules/pAPybqjzq0xO5FC0Zr2Q/Mf2a5PmCztkY3FXqoGVT/ArrowUp.js"
+export * from "https://bmaciel-pv.vercel.app/modules/pAPybqjzq0xO5FC0Zr2Q/Mf2a5PmCztkY3FXqoGVT/ArrowUp.js"
+export { default } from "https://bmaciel-pv.vercel.app/modules/pAPybqjzq0xO5FC0Zr2Q/Mf2a5PmCztkY3FXqoGVT/ArrowUp.js"

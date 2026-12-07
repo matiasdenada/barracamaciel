@@ -4,5 +4,5 @@
  * Learn More: https://www.framer.com/asset-urls
  */
 
-export * from "https://www.barracamaciel.com/modules/VhRbCgXkAqtysDPeeUZv/NZ7Xh7n1edNwsYwSgGHC/WhatsappLogo.js"
-export { default } from "https://www.barracamaciel.com/modules/VhRbCgXkAqtysDPeeUZv/NZ7Xh7n1edNwsYwSgGHC/WhatsappLogo.js"
+export * from "https://bmaciel-pv.vercel.app/modules/VhRbCgXkAqtysDPeeUZv/NZ7Xh7n1edNwsYwSgGHC/WhatsappLogo.js"
+export { default } from "https://bmaciel-pv.vercel.app/modules/VhRbCgXkAqtysDPeeUZv/NZ7Xh7n1edNwsYwSgGHC/WhatsappLogo.js"

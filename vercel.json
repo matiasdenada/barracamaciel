@@ -10,7 +10,7 @@
   },
   "routes": [
     {
-      "src": "^/(.*)$",
+      "src": "^/(?!(?:images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled)/)(.*)$",
       "missing": [
         {
           "type": "host",
