@@ -4,5 +4,5 @@
  * Learn More: https://www.framer.com/asset-urls
  */
 
-export * from "https://www.barracamaciel.com/modules/2J76pymEci37RJeTKbRe/oOM2l3KYAwWTdFDM1vCg/FacebookLogo.js"
-export { default } from "https://www.barracamaciel.com/modules/2J76pymEci37RJeTKbRe/oOM2l3KYAwWTdFDM1vCg/FacebookLogo.js"
+export * from "https://bmaciel-pv.vercel.app/modules/2J76pymEci37RJeTKbRe/oOM2l3KYAwWTdFDM1vCg/FacebookLogo.js"
+export { default } from "https://bmaciel-pv.vercel.app/modules/2J76pymEci37RJeTKbRe/oOM2l3KYAwWTdFDM1vCg/FacebookLogo.js"
