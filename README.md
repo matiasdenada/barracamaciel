@@ -13,3 +13,4 @@ A static copy of the Framer-published site, hosted on Vercel. There is no build 
 - Still loaded from Framer, as on the live Framer site: the analytics script (`events.framer.com`) and the editor bar (`framer.com/edit`).
 
 Because asset URLs are absolute (`https://www.barracamaciel.com/...`), a `*.vercel.app` preview only loads them correctly once the domain points at Vercel.
+- Search engines: every address except `www.barracamaciel.com` and `barracamaciel.com` (for example `*.vercel.app`) gets an `X-Robots-Tag: noindex, nofollow` header, set in `vercel.json`. The real domain is indexed as it was on Framer.

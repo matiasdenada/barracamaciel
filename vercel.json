@@ -10,6 +10,19 @@
   },
   "routes": [
     {
+      "src": "^/(.*)$",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(www\\.)?barracamaciel\\.com"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
       "src": "^/(images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled)/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable",
