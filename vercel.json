@@ -42,119 +42,136 @@
       "status": 308,
       "headers": {
         "Location": "/productos/dasein/dasein-16"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/002/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/dasein/dasein-18"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/003/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/dasein/dasein-21"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/004/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/versaprot/versaprot"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/005/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/versaprot/versaprot-autoconsumo"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/006/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/versaprot/versaprot-terneros"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/007/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/bovigrand/bovigrand"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/008/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/bovigrand/bovigrand-embarque"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/009/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/henoplus/henoplus-14"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/010/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/henoplus/henoplus-16"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/011/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/henoplus/henoplus-18"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/012/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-14-suministro-diaro"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/013/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-16-suministro-diario"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/014/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-18-suministro-diario"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/015/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-14-autoconsumo"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/016/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-16-autoconsumo"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/qr/017/?$",
       "status": 308,
       "headers": {
         "Location": "/productos/vitalpro/vitalpro-18-autoconsumo"
-      }
+      },
+      "caseSensitive": true
     },
     {
       "src": "^/cms/(.*)$",
