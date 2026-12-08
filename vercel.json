@@ -38,6 +38,125 @@
       "continue": true
     },
     {
+      "src": "^/qr/001/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/dasein/dasein-16"
+      }
+    },
+    {
+      "src": "^/qr/002/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/dasein/dasein-18"
+      }
+    },
+    {
+      "src": "^/qr/003/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/dasein/dasein-21"
+      }
+    },
+    {
+      "src": "^/qr/004/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/versaprot/versaprot"
+      }
+    },
+    {
+      "src": "^/qr/005/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/versaprot/versaprot-autoconsumo"
+      }
+    },
+    {
+      "src": "^/qr/006/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/versaprot/versaprot-terneros"
+      }
+    },
+    {
+      "src": "^/qr/007/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/bovigrand/bovigrand"
+      }
+    },
+    {
+      "src": "^/qr/008/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/bovigrand/bovigrand-embarque"
+      }
+    },
+    {
+      "src": "^/qr/009/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/henoplus/henoplus-14"
+      }
+    },
+    {
+      "src": "^/qr/010/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/henoplus/henoplus-16"
+      }
+    },
+    {
+      "src": "^/qr/011/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/henoplus/henoplus-18"
+      }
+    },
+    {
+      "src": "^/qr/012/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-14-suministro-diaro"
+      }
+    },
+    {
+      "src": "^/qr/013/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-16-suministro-diario"
+      }
+    },
+    {
+      "src": "^/qr/014/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-18-suministro-diario"
+      }
+    },
+    {
+      "src": "^/qr/015/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-14-autoconsumo"
+      }
+    },
+    {
+      "src": "^/qr/016/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-16-autoconsumo"
+      }
+    },
+    {
+      "src": "^/qr/017/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/productos/vitalpro/vitalpro-18-autoconsumo"
+      }
+    },
+    {
       "src": "^/cms/(.*)$",
       "has": [
         {
