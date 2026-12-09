@@ -74,7 +74,7 @@
       "src": "^/qr/005/?$",
       "status": 308,
       "headers": {
-        "Location": "/productos/versaprot/versaprot-autoconsumo"
+        "Location": "/productos/versaprot/versaprot-terneros"
       },
       "caseSensitive": true
     },
