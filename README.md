@@ -26,3 +26,7 @@ A static copy of the Framer-published site, hosted on Vercel. There is no build 
 ## Previews
 
 Push any branch other than `main` (the standing one is `staging`) and Vercel builds a preview of it at its own URL; only `main` updates www.barracamaciel.com. Pages normally load their files from www.barracamaciel.com, so on preview builds `tools/preview-swap.mjs` (the `buildCommand`) rewrites that address to the branch's own preview address (`barracamaciel-git-<branch>-matias-6486.vercel.app`) first. Open previews at that branch address: each preview address has its own Vercel sign-in, so a deployment-specific URL would not load the files; on production it does nothing. Images referenced from the binary CMS data still come from the live site in a preview. Previews are not indexed by search engines (see above) and, with Vercel's default deployment protection, only open for people logged into this Vercel account.
+
+## Lead events
+
+A `<script data-lead-events>` before `</head>` in every page sends Google Analytics events: `whatsapp_click`, `phone_click`, `email_click`, `contact_form_submit` (marked as key events in GA, property Barraca Maciel Web) and `tech_sheet_click` (opening a technical sheet on Google Drive). Each click event carries `link_url`, `link_text` and `page_path`.
