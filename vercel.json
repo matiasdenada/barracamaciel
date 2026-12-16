@@ -78,7 +78,7 @@
       "src": "^/qr/005/?$",
       "status": 308,
       "headers": {
-        "Location": "/productos/versaprot/versaprot"
+        "Location": "/productos/versaprot/versaprot-terneros"
       },
       "caseSensitive": true
     },
