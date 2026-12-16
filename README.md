@@ -17,5 +17,5 @@ A static copy of the Framer-published site, hosted on Vercel. There is no build 
 
 ## Loading changes made after the copy
 
-- The videos in `assets/` were rewritten with their index (`moov`) at the start of the file (`ffmpeg -c copy -movflags +faststart`), so browsers can show the first frame before the rest downloads. The video and audio data are unchanged.
+- The videos in `assets/` were rewritten with their index (`moov`) at the start of the file (`ffmpeg -c copy -movflags +faststart`), so browsers can show the first frame before the rest downloads. The video and audio data are unchanged. They were renamed (`fs` replaces the first two letters, same length) because files here are cached as immutable: a changed file needs a new name.
 - `assets/posters/` holds a still of each video's first frame. A `<style data-poster>` block before `</head>` in every page shows it behind the video until the video's first frame paints.
