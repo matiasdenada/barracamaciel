@@ -3,7 +3,7 @@
 // Pages load their files from https://www.barracamaciel.com/. On a preview
 // deployment that would show the branch's pages with the live site's files,
 // so for previews (and only previews) this rewrites that address to the
-// preview's own URL in the text files. Production builds change nothing.
+// address of the preview being viewed, in the text files. Production builds change nothing.
 //
 // The binary CMS data files (.framercms) are left alone: their byte offsets
 // must not change. Images referenced from CMS data therefore come from the
@@ -16,14 +16,11 @@ if (env !== "preview") {
   console.log(`VERCEL_ENV=${env ?? "(unset)"}: nothing to change`);
   process.exit(0);
 }
-const host = process.env.VERCEL_URL;
-if (!host) {
-  console.error("VERCEL_URL is not set; cannot point the preview at itself");
-  process.exit(1);
-}
-
+// Site-relative ("/sites/...", "/images/..."): files then come from whichever
+// preview address is open, so they share its Vercel sign-in (preview
+// deployments are protected, per address).
 const FROM = "https://www.barracamaciel.com/";
-const TO = `https://${host}/`;
+const TO = "/";
 const TEXT = new Set([".html", ".mjs", ".js", ".json", ".css"]);
 const SKIP = new Set([".git", "node_modules", "tools", ".vercel"]);
 
