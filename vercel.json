@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "node tools/preview-swap.mjs",
   "outputDirectory": ".",
   "functions": {
     "api/cms.js": {
@@ -9,6 +9,10 @@
     }
   },
   "routes": [
+    {
+      "src": "^/tools(/.*)?$",
+      "status": 404
+    },
     {
       "src": "^/(?!(?:images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled)/)(.*)$",
       "missing": [
