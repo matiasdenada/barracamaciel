@@ -30,3 +30,7 @@ Push any branch other than `main` (the standing one is `staging`) and Vercel bui
 ## Lead events
 
 A `<script data-lead-events>` before `</head>` in every page sends Google Analytics events: `whatsapp_click`, `phone_click`, `email_click`, `contact_form_submit` (marked as key events in GA, property Barraca Maciel Web) and `tech_sheet_click` (opening a technical sheet on Google Drive). Each click event carries `link_url`, `link_text` and `page_path`.
+
+## Fixes to the Framer design
+
+- Products page: the "Ver Producto" buttons on the Henoplus and Vitalpro cards linked to the Versaprot page template (`/productos/versaprot/:P8ZTsowv4`, a 404) instead of their own product pages. They now link to `/productos/henoplus/…` and `/productos/vitalpro/…`, in the page's script (`pqHQ…CC3JbZeF.mjs`, renamed) and in its HTML. If the site is ever copied from Framer again, fix the buttons' link in Framer too.
