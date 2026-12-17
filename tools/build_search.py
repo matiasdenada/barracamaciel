@@ -18,6 +18,7 @@ def entry(url, title, desc, keywords, p):
     return {'version': 1, 'url': url, 'title': title, 'description': desc, 'keywords': keywords,
             'h1': [title], 'h2': [], 'h3': [], 'h4': [], 'h5': [], 'h6': [], 'p': p, 'codeblock': []}
 
+THUMBS = json.load(open(R + '/tools/search_thumbs.json'))
 out = {}
 for url, v in src.items():
     if not url.startswith('/productos/'):
@@ -50,7 +51,8 @@ out['/'] = entry('/', 'Inicio · Barraca Maciel',
     'habilitacion buenas practicas planta testimonios clientes opiniones contacto whatsapp telefono email direccion florida uruguay',
     [x for x in home[4:17] if x not in ('Contáctanos', 'Ver Nuestros Productos')])
 
-name = 'searchIndex-bmSmart0001.json'
+name = 'searchIndex-bmSmart0002.json'
+for k in out: out[k]['image'] = THUMBS.get(k, '')
 json.dump(out, open(S + name, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries ->', name)
 for k, e in out.items():
