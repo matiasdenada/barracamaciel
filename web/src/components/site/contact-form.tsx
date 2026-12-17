@@ -10,7 +10,7 @@ import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 import { cn } from '@/lib/utils'
 
 const field =
-  'w-full rounded-md bg-white p-4 font-inter text-base leading-[1.4] font-medium text-ink shadow-[inset_0_0_0_1px_transparent] outline-none placeholder:text-black/50 focus:shadow-[inset_0_0_0_1px_var(--color-ink)]'
+  'w-full rounded-md bg-white px-4 py-[13.5px] font-sans-lf text-[18px] leading-[27px] text-ink shadow-[inset_0_0_0_1px_transparent] outline-none placeholder:text-black/50 focus:shadow-[inset_0_0_0_1px_var(--color-ink)]'
 
 // Same form and Formspark endpoint as the Framer site.
 export function ContactForm() {

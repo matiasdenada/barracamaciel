@@ -28,20 +28,6 @@
   font-display: swap;
 }
 
-/* Inter (latin) — only the contact form uses it, like on the Framer site */
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
 @theme {
   /* Framer breakpoints: phone < 810, tablet 810–1199, desktop ≥ 1200 */
   --breakpoint-md: 810px;
@@ -52,7 +38,6 @@
   --font-heading: 'ScalaSans Bold', sans-serif;
   --font-heading-lf: 'Scala Sans Bold LF', sans-serif;
   --font-sc: 'Scala Sans Bold SC', sans-serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
 
   --color-ink: #212123;
   --color-primary: #212123;
