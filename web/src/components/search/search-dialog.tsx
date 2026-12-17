@@ -102,9 +102,9 @@ export function SearchDialog() {
           >
             <X className={`size-6 ${LUCIDE_STROKE_MD_24_CLASS}`} />
           </Button>
-          <p className="font-heading text-[20px] leading-[28px]">Buscar</p>
+          <p className="font-heading text-[20px] leading-[28px]">Buscar Productos</p>
         </div>
-        <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 focus-within:inset-ring-ink md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0 md:focus-within:inset-ring-0">
+        <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0">
           <Search className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`} aria-hidden="true" />
           <input
             ref={inputRef}
