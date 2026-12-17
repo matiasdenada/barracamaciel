@@ -2,7 +2,11 @@
 
 import { useState } from 'react'
 
+import { ArrowRight, Check } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
 import { site } from '@/content/site'
+import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 import { cn } from '@/lib/utils'
 
 const field =
@@ -38,19 +42,25 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} method="POST" noValidate className="grid h-[400px] grid-rows-[auto_1fr_auto] gap-4">
+    <form onSubmit={onSubmit} method="POST" noValidate className="grid h-[391px] grid-rows-[auto_1fr_auto] gap-4">
       <div className="grid gap-4">
         <input name="name" type="text" placeholder="Tu Nombre" className={cn(field, 'h-[54px]', errors.name && 'shadow-[inset_0_0_0_1px_#ee4444]')} />
         <input name="email" type="email" placeholder="Email" className={cn(field, 'h-[54px]', errors.email && 'shadow-[inset_0_0_0_1px_#ee4444]')} />
       </div>
       <textarea name="message" placeholder="Mensaje" className={cn(field, 'resize-y', errors.message && 'shadow-[inset_0_0_0_1px_#ee4444]')} />
-      <button
-        type="submit"
-        disabled={state === 'sending' || state === 'sent'}
-        className="h-[54px] cursor-pointer rounded-md bg-ink p-4 font-inter text-base leading-[1.4] font-semibold text-white disabled:cursor-default"
-      >
-        {state === 'sent' ? '✓' : state === 'sending' ? '…' : 'Send'}
-      </button>
+      <Button type="submit" disabled={state === 'sending' || state === 'sent'} className="w-full disabled:opacity-100">
+        {state === 'sent' ? (
+          <>
+            <Check className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
+            <span>Mensaje enviado</span>
+          </>
+        ) : (
+          <>
+            <span>{state === 'sending' ? 'Enviando…' : 'Enviar'}</span>
+            <ArrowRight className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
+          </>
+        )}
+      </Button>
     </form>
   )
 }
