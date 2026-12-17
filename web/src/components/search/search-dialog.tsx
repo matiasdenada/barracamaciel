@@ -1,0 +1,176 @@
+'use client'
+
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Search, XCircle } from 'lucide-react'
+
+import { cn } from '@/lib/utils'
+import { highlight, search, type SearchResult } from '@/lib/search'
+import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
+import { registerSearch } from './store'
+
+export function SearchDialog() {
+  const router = useRouter()
+  const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const results = useMemo(() => search(query), [query])
+
+  useEffect(() => {
+    registerSearch({
+      open: () => {
+        setOpen(true)
+        inputRef.current?.focus({ preventScroll: true })
+      }
+    })
+    // /productos?buscar=1 (old links, and the fallback) opens the search on load.
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('buscar')) {
+      url.searchParams.delete('buscar')
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash)
+      setOpen(true)
+      inputRef.current?.focus({ preventScroll: true })
+    }
+    return () => registerSearch(null)
+  }, [])
+
+  useEffect(() => setActive(0), [query])
+
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
+  useEffect(() => {
+    listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+
+  function close() {
+    setOpen(false)
+    setQuery('')
+    inputRef.current?.blur()
+  }
+
+  function go(r: SearchResult) {
+    close()
+    router.push(r.url)
+  }
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key === 'Escape') close()
+    else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActive((a) => Math.min(a + 1, results.length - 1))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActive((a) => Math.max(a - 1, 0))
+    } else if (e.key === 'Enter' && results[active]) {
+      e.preventDefault()
+      go(results[active])
+    }
+  }
+
+  return (
+    <div
+      className={cn('fixed inset-0 z-50 transition-opacity duration-200', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+      aria-hidden={!open}
+    >
+      <div className="absolute inset-0 bg-black/70" onClick={close} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Buscar productos"
+        className="absolute inset-x-0 top-0 flex max-h-[100dvh] flex-col overflow-hidden bg-white font-sans text-ink shadow-[0_20px_40px_rgba(0,0,0,0.2)] md:top-[min(195px,22vh)] md:left-1/2 md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px]"
+      >
+        <div className="flex h-14 shrink-0 items-center gap-3 px-5 py-3">
+          <Search className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`} aria-hidden="true" />
+          <input
+            ref={inputRef}
+            tabIndex={open ? 0 : -1}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder="Buscar producto, línea o uso…"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            aria-label="Buscar producto, línea o uso"
+            className="h-8 min-w-0 flex-1 bg-transparent font-sans text-base text-ink outline-none placeholder:text-ink/60"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="Borrar búsqueda"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                setQuery('')
+                inputRef.current?.focus()
+              }}
+              className="cursor-pointer text-ink"
+            >
+              <XCircle className="size-[18px] fill-ink text-white" />
+            </button>
+          )}
+        </div>
+        {results.length > 0 && (
+          <ul ref={listRef} className="-mt-px overflow-y-auto overscroll-contain border-t border-[#eeeeee]">
+            {results.map((r, i) => (
+              <li key={r.url}>
+                <a
+                  href={r.url}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    go(r)
+                  }}
+                  onMouseMove={() => setActive(i)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  className={cn(
+                    'relative flex items-center gap-3.5 px-5 py-4 no-underline',
+                    r.variant === 'all' && 'bg-[#f5f5f3]',
+                    i === active && 'bg-[#212123]/6'
+                  )}
+                >
+                  {r.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={r.image} alt="" className="size-[59px] flex-none rounded-[10px] bg-sand object-cover md:size-[65px]" />
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <h3 className="truncate font-sans text-[15px] leading-[1.4] md:text-[17px]">
+                      {highlight(r.title, query).map((p, k) =>
+                        p.match ? (
+                          <strong key={k} className="font-heading font-normal">
+                            {p.text}
+                          </strong>
+                        ) : (
+                          p.text
+                        )
+                      )}
+                    </h3>
+                    <p className="line-clamp-2 font-sans text-[13px] leading-[1.3] text-[#6e6e6c] md:text-[14px]">
+                      {highlight(r.description, query).map((p, k) =>
+                        p.match ? (
+                          <strong key={k} className="font-normal text-ink">
+                            {p.text}
+                          </strong>
+                        ) : (
+                          p.text
+                        )
+                      )}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  )
+}

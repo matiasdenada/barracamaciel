@@ -1,508 +1,131 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node tools/preview-swap.mjs",
-  "outputDirectory": ".",
-  "functions": {
-    "api/cms.js": {
-      "includeFiles": "cms/**"
-    }
-  },
-  "routes": [
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/out",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "src": "^/tools(/.*)?$",
-      "status": 404
+      "source": "/qr/001",
+      "destination": "/productos/dasein/dasein-16",
+      "permanent": true
     },
     {
-      "src": "^/(?!(?:images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled)/)(.*)$",
+      "source": "/qr/002",
+      "destination": "/productos/dasein/dasein-18",
+      "permanent": true
+    },
+    {
+      "source": "/qr/003",
+      "destination": "/productos/dasein/dasein-21",
+      "permanent": true
+    },
+    {
+      "source": "/qr/004",
+      "destination": "/productos/versaprot/versaprot",
+      "permanent": true
+    },
+    {
+      "source": "/qr/005",
+      "destination": "/productos/versaprot/versaprot-terneros",
+      "permanent": true
+    },
+    {
+      "source": "/qr/006",
+      "destination": "/productos/versaprot/versaprot-terneros",
+      "permanent": true
+    },
+    {
+      "source": "/qr/007",
+      "destination": "/productos/bovigrand/bovigrand",
+      "permanent": true
+    },
+    {
+      "source": "/qr/008",
+      "destination": "/productos/bovigrand/bovigrand-embarque",
+      "permanent": true
+    },
+    {
+      "source": "/qr/009",
+      "destination": "/productos/henoplus/henoplus-14",
+      "permanent": true
+    },
+    {
+      "source": "/qr/010",
+      "destination": "/productos/henoplus/henoplus-16",
+      "permanent": true
+    },
+    {
+      "source": "/qr/011",
+      "destination": "/productos/henoplus/henoplus-18",
+      "permanent": true
+    },
+    {
+      "source": "/qr/012",
+      "destination": "/productos/vitalpro/vitalpro-14-suministro-diaro",
+      "permanent": true
+    },
+    {
+      "source": "/qr/013",
+      "destination": "/productos/vitalpro/vitalpro-16-suministro-diario",
+      "permanent": true
+    },
+    {
+      "source": "/qr/014",
+      "destination": "/productos/vitalpro/vitalpro-18-suministro-diario",
+      "permanent": true
+    },
+    {
+      "source": "/qr/015",
+      "destination": "/productos/vitalpro/vitalpro-14-autoconsumo",
+      "permanent": true
+    },
+    {
+      "source": "/qr/016",
+      "destination": "/productos/vitalpro/vitalpro-16-autoconsumo",
+      "permanent": true
+    },
+    {
+      "source": "/qr/017",
+      "destination": "/productos/vitalpro/vitalpro-18-autoconsumo",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
       "missing": [
         {
           "type": "host",
           "value": "(www\\.)?barracamaciel\\.com"
         }
       ],
-      "headers": {
-        "X-Robots-Tag": "noindex, nofollow"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/(images|assets|sites|modules|cms|third-party-assets|m|framerstatic|_scaled|_cdn)/(.*)$",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "Access-Control-Allow-Origin": "*",
-        "Vary": "Accept"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/m/(.*)$",
-      "headers": {
-        "Content-Type": "text/javascript; charset=utf-8"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/qr/001/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/dasein/dasein-16"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/002/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/dasein/dasein-18"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/003/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/dasein/dasein-21"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/004/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/versaprot/versaprot"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/005/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/versaprot/versaprot-terneros"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/006/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/versaprot/versaprot-terneros"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/007/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/bovigrand/bovigrand"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/008/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/bovigrand/bovigrand-embarque"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/009/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/henoplus/henoplus-14"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/010/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/henoplus/henoplus-16"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/011/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/henoplus/henoplus-18"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/012/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-14-suministro-diaro"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/013/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-16-suministro-diario"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/014/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-18-suministro-diario"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/015/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-14-autoconsumo"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/016/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-16-autoconsumo"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/qr/017/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/productos/vitalpro/vitalpro-18-autoconsumo"
-      },
-      "caseSensitive": true
-    },
-    {
-      "src": "^/cms/(.*)$",
-      "has": [
+      "headers": [
         {
-          "type": "query",
-          "key": "range"
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
-      ],
-      "dest": "/api/cms?path=$1"
+      ]
     },
     {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
+      "source": "/_next/static/(.*)",
+      "headers": [
         {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "512"
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/512/$1.avif"
+      ]
     },
     {
-      "src": "^/images/(6staod5wBlKTSujsmHFx9Dt2XKs\\.png)$",
-      "has": [
+      "source": "/(images|fonts|brand|video|posters)/(.*)",
+      "headers": [
         {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "512"
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/512/$1.png"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "1024"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/1024/$1.avif"
-    },
-    {
-      "src": "^/images/(6staod5wBlKTSujsmHFx9Dt2XKs\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "1024"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/1024/$1.png"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "2048"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/2048/$1.avif"
-    },
-    {
-      "src": "^/images/(6staod5wBlKTSujsmHFx9Dt2XKs\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "2048"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/2048/$1.png"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "4096"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/4096/$1.avif"
-    },
-    {
-      "src": "^/images/(6staod5wBlKTSujsmHFx9Dt2XKs\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "4096"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/4096/$1.png"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/orig/$1.avif"
-    },
-    {
-      "src": "^/images/(6staod5wBlKTSujsmHFx9Dt2XKs\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/a/orig/$1.png"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|6staod5wBlKTSujsmHFx9Dt2XKs\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/webp.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "512"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/w/512/$1.webp"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|6staod5wBlKTSujsmHFx9Dt2XKs\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/webp.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "1024"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/w/1024/$1.webp"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|6staod5wBlKTSujsmHFx9Dt2XKs\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/webp.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "2048"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/w/2048/$1.webp"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|6staod5wBlKTSujsmHFx9Dt2XKs\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/webp.*"
-        },
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "4096"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/w/4096/$1.webp"
-    },
-    {
-      "src": "^/images/(0SkcwqVO4XEgCYB7iBT5onyuiyQ\\.png|2xYUnyH2aVYlISmlZfyUxdlGfg\\.png|2yPsS7JHdsMTS46C8oe9UOXGm4\\.png|50RFm2CNAt9jayag5s7VLZLJQp4\\.png|6staod5wBlKTSujsmHFx9Dt2XKs\\.png|8N3DYSo4QsTi21FD8hlYvgb9HY\\.png|9D41egXoVbyPCgt1YplMJ9hCirg\\.png|9hQ98pHELEoUWpNrsf4hfuh4JA\\.png|9tF6Mk1pYAFnB8Y5msI2sZU1jlQ\\.png|AL4bzlMmSrU8B4TY3PnOO8AeFU\\.png|DZDQZPY8ZZlVLMyTBFqsIS5LEA\\.png|EPQywZsGU8oitqSuyCjJFc9NxY\\.png|GZIH3chNsF35bbbOpUEkDGfgK8\\.png|HdVg9NoKZARmVZtHKWXRJ4pGBTY\\.png|JPrD5Mygs4yjDhwyCrGOEuNuFc\\.png|JtjJnvZPHXfMGGq1mtEjxa6Dnqs\\.png|Kr9nwRDRdsjUAC4dp43Pp8dJX8U\\.png|KwY9NMcLAQZSWkqLIQqmzEPo\\.png|M2f38PzskUCaqo01nq0Xn0towg\\.png|MiB1DvPbUwOMNZwrQpNujbeU\\.png|Nx83RSR8kvbHKOkyGNrwP3cB8E\\.png|OP3rFusQRsXrrigWk0eRhMxBk8\\.png|QMG4I3BH0yudULqrsbn7EV2c3xo\\.png|S1pf4mE0npeMtoACjZh8pB7M8Eo\\.png|SPs9gR1Q0m0PkamzWQE5SgglY\\.png|WFC5t9cN5cGDukRCsfOMN3Td7W0\\.png|aHmx9no4vXyGKJBTOqq1DpsPMK4\\.png|ae1Ei7kpBqVASh6wSlMzbTyUQM\\.png|bGFMnRMp9bpSKo5v6ibQGvzu4\\.png|cB3n89T7ZsV7S6TmeLdAxnOKTQ\\.png|cZbV79IIARvuOT9c6bgRPqgc6rE\\.png|fhzn2sSmJG0tdIZXEX85tahhMg\\.png|h5M6HNWwz23ZLAUY0jADFb8sds\\.jpg|muKn7JjLSeJKBwHOQmP6bF9T7c\\.png|pGzbPylFB5KsLoaFf8w1bMzv5Eo\\.png|qXfQa4IW8KhXOI0NNH6ncNmySzo\\.png|rWjd5tQr5nfzGnzv85W0CUcI2c\\.png|sBajG69bIysM2J487Ysrbwpf70\\.png|tMb3PgqRnevQVxREjlI2c5NMVcY\\.png|v0CuHIkXzjniGUtFURd4J8x9mE\\.png|vBElwTn0nmfMtFviUQZ9hl4MrCM\\.png|zHe0KetzsBHNBl5HPmuS3ZixkIU\\.png)$",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/webp.*"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*image/avif.*"
-        }
-      ],
-      "headers": {
-        "Vary": "Accept"
-      },
-      "dest": "/_cdn/w/orig/$1.webp"
-    },
-    {
-      "src": "^/images/([^/]+)$",
-      "has": [
-        {
-          "type": "query",
-          "key": "scale-down-to",
-          "value": "(?<size>512|1024|2048|4096)"
-        }
-      ],
-      "dest": "/_scaled/$size/$1"
+      ]
     }
   ]
 }
