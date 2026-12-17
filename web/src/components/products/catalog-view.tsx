@@ -39,6 +39,11 @@ export function CatalogView({ catalog }: { catalog: Line[] }) {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  // Chips: Daseín second among the lines; the sections below keep their order.
+  const chipOrder = [...catalog]
+  const di = chipOrder.findIndex((l) => l.line === 'dasein')
+  if (di === 0 && chipOrder.length > 1) [chipOrder[0], chipOrder[1]] = [chipOrder[1], chipOrder[0]]
+
   const visible = filter === 'todas' ? catalog : catalog.filter((l) => l.line === filter)
 
   return (
@@ -58,7 +63,7 @@ export function CatalogView({ catalog }: { catalog: Line[] }) {
             className="w-max md:flex-wrap"
           >
             <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
-            {catalog.map((l) => (
+            {chipOrder.map((l) => (
               <ToggleGroupItem key={l.line} value={l.line}>
                 {l.name}
               </ToggleGroupItem>

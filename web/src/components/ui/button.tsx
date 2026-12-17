@@ -29,13 +29,6 @@ const buttonVariants = cva(
       }
     },
     compoundVariants: [
-      {
-        // Low emphasis outline: light border that darkens on hover; no fill.
-        variant: 'outline',
-        emphasis: 'low',
-        class:
-          'inset-ring-primary/20 hover:bg-background hover:text-primary hover:inset-ring-primary active:bg-primary/6'
-      },
       { variant: 'outline', size: 'sm', class: 'hover:bg-primary-hover' },
       {
         variant: 'outline',
@@ -51,6 +44,14 @@ const buttonVariants = cva(
         variant: 'link',
         size: 'sm',
         class: 'h-auto gap-0.5 px-0 py-2 font-sans text-[18px] leading-[27px] [&_svg]:text-primary'
+      },
+      {
+        // Low emphasis outline: light border that darkens on hover; no fill, at every size.
+        // Kept last so it wins over the size-specific outline hovers above.
+        variant: 'outline',
+        emphasis: 'low',
+        class:
+          'inset-ring-primary/20 hover:bg-background hover:text-primary hover:inset-ring-primary active:bg-primary/6'
       }
     ],
     defaultVariants: { variant: 'default', size: 'default', emphasis: 'default' }
