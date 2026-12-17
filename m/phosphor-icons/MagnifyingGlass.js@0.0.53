@@ -1,0 +1,2 @@
+export * from "https://www.barracamaciel.com/modules/bmIcons/phosphor/MagnifyingGlass.js"
+export { default } from "https://www.barracamaciel.com/modules/bmIcons/phosphor/MagnifyingGlass.js"
