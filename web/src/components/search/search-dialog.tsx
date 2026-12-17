@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Search, XCircle } from 'lucide-react'
+import { Search, X, XCircle } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
 
 import { cn } from '@/lib/utils'
 import { highlight, search, type SearchResult } from '@/lib/search'
-import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
+import { LUCIDE_STROKE_MD_24_CLASS, LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 import { registerSearch } from './store'
 
 export function SearchDialog() {
@@ -86,9 +88,23 @@ export function SearchDialog() {
         role="dialog"
         aria-modal="true"
         aria-label="Buscar productos"
-        className="absolute inset-x-0 top-0 flex max-h-[100dvh] flex-col overflow-hidden bg-white font-sans text-ink shadow-[0_20px_40px_rgba(0,0,0,0.2)] md:top-[min(195px,22vh)] md:left-1/2 md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px]"
+        className="absolute inset-0 flex h-dvh flex-col overflow-hidden bg-white font-sans text-ink md:inset-auto md:top-[min(195px,22vh)] md:left-1/2 md:h-auto md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px] md:shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
       >
-        <div className="flex h-14 shrink-0 items-center gap-3 px-5 py-3">
+        {/* Phones: full-screen sheet with a title bar */}
+        <div className="relative flex h-14 shrink-0 items-center justify-center px-2 md:hidden">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Cerrar búsqueda"
+            onClick={close}
+            className="absolute top-1/2 left-2 size-11 -translate-y-1/2"
+          >
+            <X className={`size-6 ${LUCIDE_STROKE_MD_24_CLASS}`} />
+          </Button>
+          <p className="font-heading text-[20px] leading-[28px]">Buscar</p>
+        </div>
+        <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 focus-within:inset-ring-ink md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0 md:focus-within:inset-ring-0">
           <Search className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`} aria-hidden="true" />
           <input
             ref={inputRef}
@@ -120,7 +136,7 @@ export function SearchDialog() {
           )}
         </div>
         {results.length > 0 && (
-          <ul ref={listRef} className="-mt-px overflow-y-auto overscroll-contain border-t border-[#eeeeee]">
+          <ul ref={listRef} className="flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-none md:border-t">
             {results.map((r, i) => (
               <li key={r.url}>
                 <a
@@ -132,7 +148,7 @@ export function SearchDialog() {
                   onMouseMove={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   className={cn(
-                    'relative flex items-center gap-3.5 px-5 py-4 no-underline',
+                    'relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5',
                     r.variant === 'all' && 'bg-[#f5f5f3]',
                     i === active && 'bg-[#212123]/6'
                   )}

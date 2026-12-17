@@ -13,7 +13,8 @@ const buttonVariants = cva(
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         outline:
           'bg-background text-primary inset-ring inset-ring-primary hover:bg-primary hover:text-primary-foreground hover:inset-ring-transparent',
-        link: 'text-primary underline-offset-4 hover:text-primary-hover'
+        link: 'text-primary underline-offset-4 hover:text-primary-hover',
+        ghost: 'bg-transparent text-primary hover:bg-primary/6 active:bg-primary/10'
       },
       size: {
         default:
