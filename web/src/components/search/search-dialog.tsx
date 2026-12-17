@@ -129,7 +129,7 @@ export function SearchDialog() {
                 setQuery('')
                 inputRef.current?.focus()
               }}
-              className="cursor-pointer text-ink"
+              className="hit-target cursor-pointer text-ink"
             >
               <XCircle className="size-[18px] fill-ink text-white" />
             </button>

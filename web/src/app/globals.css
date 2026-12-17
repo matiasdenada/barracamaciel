@@ -144,3 +144,17 @@ body {
 .animate-hero-in {
   animation: bm-hero-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
+
+/* Touch target: grows the tappable area to at least 44×44px around small controls without changing layout. */
+@utility hit-target {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
