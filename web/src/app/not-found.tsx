@@ -16,7 +16,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <section className="flex justify-center bg-white px-5 py-10 md:px-10 md:py-8 lg:px-5 lg:py-[100px]">
+    <section className="flex justify-center bg-white px-5 py-10 md:px-10 md:py-8 lg:px-5 lg:pt-[100px] lg:pb-[280px]">
       <div className="flex w-full max-w-[1000px] flex-col gap-16 md:flex-row md:items-center">
         <div className="flex flex-col gap-6 md:flex-1">
           <div className="flex flex-col gap-4">
