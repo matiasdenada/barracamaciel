@@ -18,12 +18,15 @@ export const metadata: Metadata = {
 export default function ProductosPage() {
   return (
     <>
-      <section className="relative aspect-[390/217] overflow-hidden bg-sand md:aspect-[1440/629]">
+      {/* Banner: as tall as the window allows minus 230px (header + a peek of the next section),
+          never taller than the image's proportion, never shorter than 240/360px. The image is
+          never cropped: it's centered with a safe margin on its own beige. */}
+      <section className="@container-[size] relative h-[max(min(55.56vw,240px),min(55.56vw,calc(100svh-230px)))] overflow-hidden bg-sand md:h-[max(min(43.67vw,360px),min(43.67vw,calc(100svh-230px)))]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/50RFm2CNAt9jayag5s7VLZLJQp4.webp"
           alt="Productos Barraca Maciel"
-          className="absolute top-[3.2%] left-0 h-auto w-full md:top-[-9.5%]"
+          className="absolute top-1/2 left-1/2 h-auto w-[min(100cqw,calc((100cqh-2*clamp(12px,9cqh,54px))*2.9814))] max-w-none -translate-x-1/2 -translate-y-[52.93%]"
         />
       </section>
 
