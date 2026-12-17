@@ -20,7 +20,7 @@ export default function ProductosPage() {
       <section className="relative aspect-[390/217] overflow-hidden bg-sand md:aspect-[1440/629]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/50RFm2CNAt9jayag5s7VLZLJQp4.png"
+          src="/images/50RFm2CNAt9jayag5s7VLZLJQp4.webp"
           alt="Productos Barraca Maciel"
           className="absolute top-[3.2%] left-0 h-auto w-full md:top-[-9.5%]"
         />
