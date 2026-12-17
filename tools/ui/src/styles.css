@@ -1,0 +1,16 @@
+/* Barraca Maciel × shadcn/ui tokens. Only theme + utilities: no preflight, so
+   nothing here resets the rest of the Framer page. */
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/utilities' layer(utilities);
+@source './';
+
+@theme {
+  --color-primary: rgb(33, 33, 35);
+  --color-primary-foreground: rgb(255, 255, 255);
+  --color-primary-hover: rgb(31, 56, 32);
+  --color-background: rgb(255, 255, 255);
+  --color-ring: rgb(33, 33, 35);
+  --font-sans: 'Scala Sans Regular', 'Scala Sans Regular Placeholder', sans-serif;
+  --font-sans-lf: 'Scala Sans Regular LF', 'Scala Sans Regular LF Placeholder', sans-serif;
+  --radius-md: 6px;
+}

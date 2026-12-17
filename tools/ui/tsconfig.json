@@ -1,0 +1,1 @@
+{ "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "bm", "strict": false, "module": "esnext", "target": "es2020", "moduleResolution": "bundler", "noEmit": true, "skipLibCheck": true } }

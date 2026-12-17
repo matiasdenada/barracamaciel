@@ -34,3 +34,39 @@ A `<script data-lead-events>` before `</head>` in every page sends Google Analyt
 ## Fixes to the Framer design
 
 - Products page: the "Ver Producto" buttons on the Henoplus and Vitalpro cards linked to the Versaprot page template (`/productos/versaprot/:P8ZTsowv4`, a 404) instead of their own product pages. They now link to `/productos/henoplus/…` and `/productos/vitalpro/…`, in the page's script (`pqHQ…CC3JbZeF.mjs`, renamed) and in its HTML. If the site is ever copied from Framer again, fix the buttons' link in Framer too.
+
+## Buttons: shadcn/ui
+
+Every Framer button on the site (Primary, Secondary, small sizes, text links,
+icon-only) is now a shadcn/ui `Button`, styled with the site's exact tokens.
+
+| Framer variant | shadcn |
+| --- | --- |
+| Primary / Small Primary | `variant="default"` · `size="default"` / `"sm"` |
+| Secondary / Small Secondary | `variant="outline"` · `size="default"` / `"sm"` |
+| Secondary icon-only | `variant="outline"` · `size="icon"` |
+| Link / Small Link | `variant="link"` · `size="default"` / `"sm"` |
+
+Source lives in `tools/ui/` (not served):
+
+- `src/components/ui/button.tsx` — the shadcn Button (cva + `cn`), tokens in `src/styles.css` (Tailwind v4, no preflight).
+- `src/components/icons/lucide.tsx` — Lucide icons (same markup as lucide-react), stroke classes from `src/utils/lucideIconStrokeClass.ts` (20px → MD, 16px → SM).
+- `src/components/icons/brand.tsx` — WhatsApp / Instagram / Facebook (Lucide has no brand icons).
+- `src/framer-button.tsx` — maps Framer's button props (variant, label, icons, link) onto the shadcn Button.
+
+How it's wired: Framer's Button component in `shared-lib.*.mjs` renders
+`FramerButton` from `bm-ui.*.mjs`, and every page's HTML contains the exact same
+markup (rendered by `tools/ui/ssr.mjs`), so React hydrates without mismatches and
+buttons never jump while loading.
+
+To change button styles:
+
+```sh
+cd tools/ui && npm i
+node build.mjs                # bm-ui.<hash>.mjs + assets/bm-ui.<hash>.css
+node patch-sharedlib.mjs      # point Framer's Button at the new bundle
+cd ../.. && python3 tools/rename-cascade.py shared-lib.<current>.mjs   # new URLs (immutable cache)
+python3 tools/ui/apply_html.py  # CSS link + re-render every button in the HTML
+```
+
+Then check for hydration warnings ("Caught a recoverable error") on every page.
