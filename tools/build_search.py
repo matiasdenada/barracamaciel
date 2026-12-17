@@ -34,24 +34,24 @@ for url, v in src.items():
     title = v['h2'][0].replace('ViItalpro', 'Vitalpro')
     if line == 'vitalpro': title += ' ' + tags[0]
     pct = prot.split('%')[0].strip()
-    desc = f"{pct}% proteína · {' y '.join(t.lower() for t in tags)}. {para}"
+    desc = f"{pct}% proteína · {' y '.join(tags)}. {para}"
     lname, ldesc = LINES[line]
     kw = ' '.join([lname, ' '.join(tags), prot, EXTRA[line]])
     body = body + [ldesc, SYN]
     out[url] = entry(url, title, desc, kw, body)
 
 home = src['/']['p']
-out['/productos'] = entry('/productos', 'Todos los productos',
+out['/productos'] = dict(variant='all', **entry('/productos', 'Todos los productos',
     'Las cinco líneas: Daseín, Versaprot, Bovigrand, Henoplus y Vitalpro, más fórmulas a medida.',
     'productos catalogo lineas formulas a medida personalizados',
-    [src['/productos']['p'][4]] + [f'{n} {d}' for n, d in LINES.values()])
+    [src['/productos']['p'][4]] + [f'{n} {d}' for n, d in LINES.values()]))
 out['/'] = entry('/', 'Inicio · Barraca Maciel',
     'Empresa familiar con más de 50 años en nutrición animal en Uruguay.',
     'nosotros empresa familiar historia trayectoria mision vision valores certificado certificacion ministerio mgap '
     'habilitacion buenas practicas planta testimonios clientes opiniones contacto whatsapp telefono email direccion florida uruguay',
     [x for x in home[4:17] if x not in ('Contáctanos', 'Ver Nuestros Productos')])
 
-name = 'searchIndex-bmSmart0003.json'
+name = 'searchIndex-bmSmart0004.json'
 for k in out: out[k]['image'] = THUMBS.get(k, '')
 json.dump(out, open(S + name, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries ->', name)
