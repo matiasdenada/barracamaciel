@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
 import { Search } from 'lucide-react'
-import { Fragment } from 'react'
 
-import { CustomFormulaCard } from '@/components/site/lines-grid'
-import { ProductCard } from '@/components/products/product-card'
+import { CatalogView } from '@/components/products/catalog-view'
 import { OpenSearchButton } from '@/components/search/open-search-button'
 import { catalog } from '@/content/catalog'
-import { cn } from '@/lib/utils'
 import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 
 export const metadata: Metadata = {
@@ -26,7 +23,7 @@ export default function ProductosPage() {
         />
       </section>
 
-      <section className="flex justify-center bg-white px-5 pt-14 pb-6 md:px-8 md:pb-14 lg:px-[50px] lg:pt-16">
+      <section className="flex justify-center bg-white px-5 pt-14 pb-6 md:px-8 md:pb-8 lg:px-[50px] lg:pt-16">
         <div className="flex w-full max-w-[1000px] flex-col gap-8">
           <div className="flex items-center gap-2.5">
             <h1 className="type-h2 flex-1">Nuestros productos</h1>
@@ -43,39 +40,7 @@ export default function ProductosPage() {
         </div>
       </section>
 
-      {catalog.map((line, i) => (
-        <Fragment key={line.line}>
-          {i > 0 && (
-            <div className="px-5 md:px-8 lg:px-0">
-              <div className="mx-auto h-px max-w-[1000px] bg-[#e0e0e0]" />
-            </div>
-          )}
-          <section
-            id={`${line.line}-linea`}
-            className={cn(
-              'flex scroll-mt-20 justify-center bg-white px-5 py-10 md:px-8 md:py-14 lg:px-[50px] lg:py-10',
-              line.line === 'vitalpro' && 'lg:pb-[88px]'
-            )}
-          >
-            <div className="flex w-full max-w-[1000px] flex-col gap-8 md:gap-10">
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-4">
-                  <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">{line.name}</h2>
-                  <p className="font-sans text-[18px] leading-[27px] md:max-w-[460px] lg:max-w-[500px] lg:text-[21.33px] lg:leading-[32px]">
-                    {line.description}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-14 lg:grid-cols-3">
-                  {line.products.map((p) => (
-                    <ProductCard key={p.slug} product={p} />
-                  ))}
-                </div>
-              </div>
-              {line.line === 'vitalpro' && <CustomFormulaCard />}
-            </div>
-          </section>
-        </Fragment>
-      ))}
+      <CatalogView catalog={catalog} />
     </>
   )
 }

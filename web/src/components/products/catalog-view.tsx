@@ -1,0 +1,87 @@
+'use client'
+
+import { Fragment, useEffect, useState } from 'react'
+
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { ProductCard } from '@/components/products/product-card'
+import { CustomFormulaCard } from '@/components/site/lines-grid'
+import type { catalog as Catalog } from '@/content/catalog'
+import { cn } from '@/lib/utils'
+
+type Line = (typeof Catalog)[number]
+
+// /productos: chips to show all lines or just one, then the line sections.
+export function CatalogView({ catalog }: { catalog: Line[] }) {
+  const [filter, setFilter] = useState('todas')
+
+  // Links like /productos#henoplus-linea keep working: they show all lines and scroll there.
+  useEffect(() => {
+    const onHash = () => {
+      if (/-linea$/.test(location.hash)) setFilter('todas')
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const visible = filter === 'todas' ? catalog : catalog.filter((l) => l.line === filter)
+
+  return (
+    <>
+      <div className="flex justify-center bg-white px-5 pb-4 md:px-8 lg:px-[50px]">
+        <div className="-mx-5 w-[calc(100%+40px)] max-w-[1000px] overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:w-full md:px-0 [&::-webkit-scrollbar]:hidden">
+          <ToggleGroup
+            type="single"
+            value={filter}
+            onValueChange={(v) => v && setFilter(v)}
+            aria-label="Filtrar por línea"
+            className="w-max md:flex-wrap"
+          >
+            <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+            {catalog.map((l) => (
+              <ToggleGroupItem key={l.line} value={l.line}>
+                {l.name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+      </div>
+
+      {visible.map((line, i) => {
+        const last = i === visible.length - 1
+        return (
+          <Fragment key={line.line}>
+            {i > 0 && (
+              <div className="px-5 md:px-8 lg:px-0">
+                <div className="mx-auto h-px max-w-[1000px] bg-[#e0e0e0]" />
+              </div>
+            )}
+            <section
+              id={`${line.line}-linea`}
+              className={cn(
+                'flex scroll-mt-20 justify-center bg-white px-5 py-10 md:px-8 md:py-14 lg:px-[50px] lg:py-10',
+                last && 'lg:pb-[88px]'
+              )}
+            >
+              <div className="flex w-full max-w-[1000px] flex-col gap-8 md:gap-10">
+                <div className="flex flex-col gap-6">
+                  <div className="flex flex-col gap-4">
+                    <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">{line.name}</h2>
+                    <p className="font-sans text-[18px] leading-[27px] md:max-w-[460px] lg:max-w-[500px] lg:text-[21.33px] lg:leading-[32px]">
+                      {line.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-14 lg:grid-cols-3">
+                    {line.products.map((p) => (
+                      <ProductCard key={p.slug} product={p} />
+                    ))}
+                  </div>
+                </div>
+                {last && <CustomFormulaCard />}
+              </div>
+            </section>
+          </Fragment>
+        )
+      })}
+    </>
+  )
+}
