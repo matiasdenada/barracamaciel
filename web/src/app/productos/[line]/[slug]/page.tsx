@@ -54,14 +54,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             </div>
             <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
               <h2 className="font-heading text-[22px] leading-[30.8px]">¿Te interesa saber mas sobre este producto?</h2>
-              <Button asChild size="sm" className="w-[200px]">
+              <Button asChild size="sm">
                 <a href={site.whatsapp} target="_blank" rel="noopener">
                   <IconWhatsapp className="size-4" />
                   <span>Obtener Asesoriamento</span>
                 </a>
               </Button>
               {p.techSheet && (
-                <Button asChild variant="outline" size="sm" className="w-[160px]">
+                <Button asChild variant="outline" size="sm">
                   <a href={p.techSheet} target="_blank" rel="noopener">
                     <span>Ver Ficha Técnica</span>
                     <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />

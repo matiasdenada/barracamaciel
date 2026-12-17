@@ -19,7 +19,7 @@ const buttonVariants = cva(
       size: {
         default:
           "h-[45px] gap-3 px-6 py-4 font-sans text-[18px] leading-[27px] [&_svg:not([class*='size-'])]:size-5",
-        sm: "h-[37px] gap-3 px-4 py-2 font-sans-lf text-[14px] leading-[21px] [&_svg:not([class*='size-'])]:size-4",
+        sm: "h-[37px] gap-3 px-4 py-2 font-sans-lf text-[16px] leading-[21px] [&_svg:not([class*='size-'])]:size-4",
         icon: "size-[45px] w-12 [&_svg:not([class*='size-'])]:size-5"
       },
       // How loud an outline button is. Only meaningful with variant="outline" (see the props type below).
@@ -46,12 +46,11 @@ const buttonVariants = cva(
         class: 'h-auto gap-0.5 px-0 py-2 font-sans text-[18px] leading-[27px] [&_svg]:text-primary'
       },
       {
-        // Low emphasis outline: light border that darkens on hover; no fill, at every size.
-        // Kept last so it wins over the size-specific outline hovers above.
+        // Low emphasis outline: only the resting border is lighter. Hover, focus and active
+        // are the regular outline ones (fill + white content) at every size.
         variant: 'outline',
         emphasis: 'low',
-        class:
-          'inset-ring-primary/20 hover:bg-background hover:text-primary hover:inset-ring-primary active:bg-primary/6'
+        class: 'inset-ring-primary/20'
       }
     ],
     defaultVariants: { variant: 'default', size: 'default', emphasis: 'default' }
