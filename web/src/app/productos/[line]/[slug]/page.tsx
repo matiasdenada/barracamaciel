@@ -1,0 +1,92 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { ArrowUpRight } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import { IconWhatsapp } from '@/components/icons/brand'
+import { Gallery } from '@/components/products/gallery'
+import { Tag } from '@/components/products/product-card'
+import { LinesGrid } from '@/components/site/lines-grid'
+import { products } from '@/content/products'
+import { site } from '@/content/site'
+import { LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
+
+type Params = { line: string; slug: string }
+
+export const dynamicParams = false
+
+export function generateStaticParams(): Params[] {
+  return products.map((p) => ({ line: p.line, slug: p.slug }))
+}
+
+const find = ({ line, slug }: Params) => products.find((p) => p.line === line && p.slug === slug)
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const p = find(await params)
+  if (!p) return {}
+  return {
+    title: p.seoTitle,
+    description: p.seoDescription,
+    alternates: { canonical: p.href },
+    openGraph: { title: p.seoTitle, description: p.seoDescription, images: [`/images/${p.images[0]}`] },
+    twitter: { card: 'summary_large_image', title: p.seoTitle, description: p.seoDescription, images: [`/images/${p.images[0]}`] }
+  }
+}
+
+export default async function ProductPage({ params }: { params: Promise<Params> }) {
+  const p = find(await params)
+  if (!p) notFound()
+
+  return (
+    <>
+      <section className="flex justify-center bg-white px-5 pt-4 pb-16 md:px-8 md:pt-8 md:pb-28 lg:px-16 lg:pt-28">
+        <div className="flex w-full max-w-[1000px] flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
+          <div className="order-last flex flex-col gap-6 md:order-none lg:w-[468px]">
+            <div className="flex flex-col gap-4">
+              <h1 className="type-h2">{p.name}</h1>
+              <div className="flex flex-wrap gap-2.5">
+                {[...p.tags, p.protein].map((t, i) => (
+                  <Tag key={i}>{t}</Tag>
+                ))}
+              </div>
+              <p className="font-sans text-[18px] leading-[27px] text-black">{p.short}</p>
+              <p className="font-sans-lf text-[14px] leading-[21px] text-black">{p.description}</p>
+            </div>
+            <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
+              <h2 className="font-heading text-[22px] leading-[30.8px]">¿Te interesa saber mas sobre este producto?</h2>
+              <Button asChild size="sm" className="w-[200px]">
+                <a href={site.whatsapp} target="_blank" rel="noopener">
+                  <IconWhatsapp className="size-4" />
+                  <span>Obtener Asesoriamento</span>
+                </a>
+              </Button>
+              {p.techSheet && (
+                <Button asChild variant="outline" size="sm" className="w-[160px]">
+                  <a href={p.techSheet} target="_blank" rel="noopener">
+                    <span>Ver Ficha Técnica</span>
+                    <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+          <div className="w-full lg:w-[468px]">
+            <Gallery images={p.images} alt={p.name} />
+          </div>
+        </div>
+      </section>
+
+      <section id="additional" className="flex justify-center bg-[#fafafa] px-5 py-16 md:px-8 lg:px-0">
+        <div className="flex w-full max-w-[1000px] flex-col gap-10">
+          <div className="flex flex-col gap-4">
+            <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">Todas las líneas</h2>
+            <p className="font-sans text-[18px] leading-[27px] lg:max-w-[500px] lg:text-[21.33px] lg:leading-[32px]">
+              Alimento premium para terneros de carne y de leche.
+            </p>
+          </div>
+          <LinesGrid />
+        </div>
+      </section>
+    </>
+  )
+}
