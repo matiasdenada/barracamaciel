@@ -1,86 +1,96 @@
-'use client'
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Search, X, XCircle } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search, X, XCircle } from "lucide-react";
 
-import { Button } from '@/components/ui/button'
+import { Button } from "@/components/ui/button";
 
-import { cn } from '@/lib/utils'
-import { highlight, search, type SearchResult } from '@/lib/search'
-import { LUCIDE_STROKE_MD_24_CLASS, LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
-import { registerSearch } from './store'
+import { cn } from "@/lib/utils";
+import { highlight, search, type SearchResult } from "@/lib/search";
+import {
+  LUCIDE_STROKE_MD_24_CLASS,
+  LUCIDE_STROKE_MD_CLASS,
+} from "@/utils/lucideIconStrokeClass";
+import { registerSearch } from "./store";
 
 export function SearchDialog() {
-  const router = useRouter()
-  const inputRef = useRef<HTMLInputElement>(null)
-  const listRef = useRef<HTMLUListElement>(null)
-  const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [active, setActive] = useState(0)
-  const results = useMemo(() => search(query), [query])
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const results = useMemo(() => search(query), [query]);
 
   useEffect(() => {
     registerSearch({
       open: () => {
-        setOpen(true)
-        inputRef.current?.focus({ preventScroll: true })
-      }
-    })
+        setOpen(true);
+        inputRef.current?.focus({ preventScroll: true });
+      },
+    });
     // /productos?buscar=1 (old links, and the fallback) opens the search on load.
-    const url = new URL(window.location.href)
-    if (url.searchParams.has('buscar')) {
-      url.searchParams.delete('buscar')
-      history.replaceState(history.state, '', url.pathname + url.search + url.hash)
-      setOpen(true)
-      inputRef.current?.focus({ preventScroll: true })
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("buscar")) {
+      url.searchParams.delete("buscar");
+      history.replaceState(
+        history.state,
+        "",
+        url.pathname + url.search + url.hash,
+      );
+      setOpen(true);
+      inputRef.current?.focus({ preventScroll: true });
     }
-    return () => registerSearch(null)
-  }, [])
+    return () => registerSearch(null);
+  }, []);
 
-  useEffect(() => setActive(0), [query])
+  useEffect(() => setActive(0), [query]);
 
   useEffect(() => {
-    if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prev
-    }
-  }, [open])
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   useEffect(() => {
-    listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' })
-  }, [active])
+    listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [active]);
 
   function close() {
-    setOpen(false)
-    setQuery('')
-    inputRef.current?.blur()
+    setOpen(false);
+    setQuery("");
+    inputRef.current?.blur();
   }
 
   function go(r: SearchResult) {
-    close()
-    router.push(r.url)
+    close();
+    router.push(r.url);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key === 'Escape') close()
-    else if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setActive((a) => Math.min(a + 1, results.length - 1))
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setActive((a) => Math.max(a - 1, 0))
-    } else if (e.key === 'Enter' && results[active]) {
-      e.preventDefault()
-      go(results[active])
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((a) => Math.min(a + 1, results.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => Math.max(a - 1, 0));
+    } else if (e.key === "Enter" && results[active]) {
+      e.preventDefault();
+      go(results[active]);
     }
   }
 
   return (
     <div
-      className={cn('fixed inset-0 z-50 transition-opacity duration-200', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+      className={cn(
+        "fixed inset-0 z-50 transition-opacity duration-200",
+        open ? "opacity-100" : "pointer-events-none opacity-0",
+      )}
       aria-hidden={!open}
     >
       <div className="absolute inset-0 bg-black/70" onClick={close} />
@@ -102,10 +112,15 @@ export function SearchDialog() {
           >
             <X className={`size-6 ${LUCIDE_STROKE_MD_24_CLASS}`} />
           </Button>
-          <p className="font-heading text-[20px] leading-[28px]">Buscar Productos</p>
+          <p className="font-heading text-[20px] leading-[28px]">
+            Buscar Productos
+          </p>
         </div>
         <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0">
-          <Search className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`} aria-hidden="true" />
+          <Search
+            className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`}
+            aria-hidden="true"
+          />
           <input
             ref={inputRef}
             tabIndex={open ? 0 : -1}
@@ -126,8 +141,8 @@ export function SearchDialog() {
               aria-label="Borrar búsqueda"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
-                setQuery('')
-                inputRef.current?.focus()
+                setQuery("");
+                inputRef.current?.focus();
               }}
               className="hit-target cursor-pointer text-ink"
             >
@@ -136,26 +151,41 @@ export function SearchDialog() {
           )}
         </div>
         {results.length > 0 && (
-          <ul ref={listRef} className="flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-none md:border-t">
+          <ul
+            ref={listRef}
+            className="flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-none md:border-t"
+          >
             {results.map((r, i) => (
               <li key={r.url}>
                 <a
                   href={r.url}
                   onClick={(e) => {
-                    e.preventDefault()
-                    go(r)
+                    e.preventDefault();
+                    go(r);
                   }}
                   onMouseMove={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   className={cn(
-                    'relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5',
-                    r.variant === 'all' && 'bg-[#f5f5f3]',
-                    i === active && 'bg-[#212123]/6'
+                    "relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5",
+                    r.variant === "all" && "bg-[#f5f5f3]",
+                    i === active && "bg-[#212123]/6",
                   )}
                 >
                   {r.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={r.image} alt="" className="size-[59px] flex-none rounded-[10px] bg-sand object-cover md:size-[65px]" />
+                    <img
+                      src={r.image}
+                      alt=""
+                      onError={(e) => {
+                        if (
+                          r.fallbackImage &&
+                          e.currentTarget.src !==
+                            location.origin + r.fallbackImage
+                        )
+                          e.currentTarget.src = r.fallbackImage;
+                      }}
+                      className="size-[59px] flex-none rounded-[10px] bg-sand object-cover md:size-[65px]"
+                    />
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <h3 className="truncate font-sans text-[15px] leading-[1.4] md:text-[17px]">
@@ -166,18 +196,21 @@ export function SearchDialog() {
                           </strong>
                         ) : (
                           p.text
-                        )
+                        ),
                       )}
                     </h3>
                     <p className="line-clamp-2 font-sans text-[13px] leading-[1.3] text-[#6e6e6c] md:text-[14px]">
                       {highlight(r.description, query).map((p, k) =>
                         p.match ? (
-                          <strong key={k} className="font-heading-lf font-normal text-ink">
+                          <strong
+                            key={k}
+                            className="font-heading-lf font-normal text-ink"
+                          >
                             {p.text}
                           </strong>
                         ) : (
                           p.text
-                        )
+                        ),
                       )}
                     </p>
                   </div>
@@ -188,5 +221,5 @@ export function SearchDialog() {
         )}
       </div>
     </div>
-  )
+  );
 }

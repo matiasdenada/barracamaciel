@@ -1,4 +1,4 @@
-import index from '@/content/search-index.json'
+import { searchIndex } from './search-index'
 
 export type SearchEntry = {
   url: string
@@ -7,6 +7,7 @@ export type SearchEntry = {
   keywords: string
   p: string[]
   image?: string | null
+  fallbackImage?: string
   variant?: string | null
 }
 
@@ -80,7 +81,7 @@ function score(e: SearchEntry, query: string) {
 
 export function search(query: string): SearchResult[] {
   if (!query.trim()) return []
-  return (index as SearchEntry[])
+  return searchIndex
     .map((e) => ({ ...e, score: score(e, query) }))
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'es', { numeric: true }))

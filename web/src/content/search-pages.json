@@ -1,0 +1,39 @@
+[
+ {
+  "url": "/productos",
+  "title": "Todos los productos",
+  "description": "Las cinco líneas: Daseín, Versaprot, Bovigrand, Henoplus y Vitalpro, más fórmulas a medida.",
+  "keywords": "productos catalogo lineas formulas a medida personalizados",
+  "p": [
+   "En Barraca Maciel creemos que una producción exitosa comienza con la mejor alimentación, por eso estamos comprometidos a elaborar productos con los más altos estándares. Cubrimos las necesidades nutricionales de cada establecimiento gracias a nuestras líneas específicas y, además, fórmulas creadas a medida.",
+   "Daseín Alimento premium para terneros de carne y de leche.",
+   "Versaprot Para bovinos adultos y terneros de razas de carne. Aporta proteínas, vitaminas y minerales.",
+   "Bovigrand Para mantenimiento y/o engorde de bovinos en general.",
+   "Henoplus Para terneros de razas de carne y de leche. Formulado con fibra natural de pasturas.",
+   "Vitalpro Para terneros de razas de carne."
+  ],
+  "image": "/images/s2/todos-productos.webp",
+  "variant": "all"
+ },
+ {
+  "url": "/",
+  "title": "Inicio · Barraca Maciel",
+  "description": "Empresa familiar con más de 50 años en nutrición animal en Uruguay.",
+  "keywords": "nosotros empresa familiar historia trayectoria mision vision valores certificado certificacion ministerio mgap habilitacion buenas practicas planta testimonios clientes opiniones contacto whatsapp telefono email direccion florida uruguay",
+  "p": [
+   "Barraca Maciel",
+   "Somos una empresa familiar con más de 50 años de trayectoria en nutrición animal en Uruguay. Producimos raciones de alta calidad para ganado vacuno de carne y lechero, con seriedad y compromiso por la excelencia.",
+   "Misión",
+   "Potenciar la producción de establecimientos ganaderos con alimentos de calidad.",
+   "Visión",
+   "Innovar en el diseño y la implementación de sistemas de producción y logística más amigables para el entorno.",
+   "Valores",
+   "Innovación, Sostenibildidad, Compromiso y Calidad de Servicios.",
+   "Barraca Maciel se encuentra certificada por el Ministerio de Ganadería, Agricultura y Pesca",
+   "Certificado de Habilitación e Implementación de Buenas Practicas de Fabricación en Planta Elaboradora de Alimentos para Animales. Ver Certificado",
+   "En Barraca Maciel creemos que un producción exitosa comienza con la mejor alimentación, por eso estamos comprometidos a elaborar productos con altos estándares de calidad. Cubrimos las necesidades nutricionales de cada rodeo gracias a nuestras diferentes líneas y fórmulas personalizadas."
+  ],
+  "image": "/images/s2/LDSA13BhwKwbKBE3cWT3.webp",
+  "variant": null
+ }
+]
