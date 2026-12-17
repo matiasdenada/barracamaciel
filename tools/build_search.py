@@ -51,7 +51,7 @@ out['/'] = entry('/', 'Inicio · Barraca Maciel',
     'habilitacion buenas practicas planta testimonios clientes opiniones contacto whatsapp telefono email direccion florida uruguay',
     [x for x in home[4:17] if x not in ('Contáctanos', 'Ver Nuestros Productos')])
 
-name = 'searchIndex-bmSmart0002.json'
+name = 'searchIndex-bmSmart0003.json'
 for k in out: out[k]['image'] = THUMBS.get(k, '')
 json.dump(out, open(S + name, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries ->', name)
