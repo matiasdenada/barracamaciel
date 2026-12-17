@@ -42,7 +42,7 @@ export function CustomFormulaCard() {
     <div className="flex flex-col items-start gap-8 rounded-3xl bg-white p-8 inset-ring inset-ring-sage md:flex-row md:items-center md:justify-end">
       <div className="flex flex-col gap-8 md:flex-1 md:flex-row md:items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/OP3rFusQRsXrrigWk0eRhMxBk8.png" alt="" className="size-[107px] shrink-0 rounded-[18px] object-cover" loading="lazy" />
+        <img src="/images/OP3rFusQRsXrrigWk0eRhMxBk8.webp" alt="" className="size-[107px] shrink-0 rounded-[18px] object-cover" loading="lazy" />
         <div className="flex flex-col gap-1">
           <h3 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">¿Necesitas productos personalizados?</h3>
           <p className="type-body text-black">Desarrollamos tu propia fórmula a medida con nuestro equipo técnico.</p>
