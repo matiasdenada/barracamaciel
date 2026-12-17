@@ -81,9 +81,12 @@ export function FramerButton(p: FramerButtonProps) {
   // icon-only text links (footer social icons) keep their original 16×41 footprint
   const iconLink = variant === 'link' && !label ? 'h-[41px] w-4 [&_svg]:-mx-0.5' : undefined
 
+  // no link but a click action → a real <button> (e.g. "Buscar Según tus Necesidades" opens the search in place)
+  const isLink = !!p.href || !p.onClick
   const button = (
     <Button
-      as={p.As ?? 'a'}
+      as={isLink ? (p.As ?? 'a') : 'button'}
+      type={isLink ? undefined : 'button'}
       ref={p.ref as any}
       variant={variant}
       size={size}
@@ -100,7 +103,7 @@ export function FramerButton(p: FramerButtonProps) {
       {right ? <Icon name={right} small={small} /> : null}
     </Button>
   )
-  if (!p.Link) return button
+  if (!p.Link || !isLink) return button
   const L = p.Link
   return (
     <L

@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils'
 // shadcn/ui Button, styled with Barraca Maciel's tokens (see ../../styles.css).
 // Same variant and size names as shadcn: default · outline · link, and default · sm · icon.
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md font-normal no-underline transition-[color,background-color,box-shadow] duration-200 outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 focus-visible:ring-[3px] focus-visible:ring-ring/40",
+  "m-0 appearance-none border-0 bg-transparent inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md font-normal no-underline transition-[color,background-color,box-shadow] duration-200 outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 focus-visible:ring-[3px] focus-visible:ring-ring/40",
   {
     variants: {
       variant: {

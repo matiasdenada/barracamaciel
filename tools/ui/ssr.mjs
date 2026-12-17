@@ -55,7 +55,7 @@ const attr = (tag, n) => { const m = tag.match(new RegExp(`\\s${n}="([^"]*)"`));
 
 export function transform(html) {
   let count = 0, unknown = new Set()
-  html = html.replace(/<a\s[^>]*data-slot="button"[^>]*>[\s\S]*?<\/a>/g, (whole) => {
+  html = html.replace(/<(a|button)\s[^>]*data-slot="button"[^>]*>[\s\S]*?<\/\1>/g, (whole) => {
     const open = whole.slice(0, whole.indexOf('>') + 1)
     const sm = whole.match(/<span>([\s\S]*?)<\/span>/)
     const label = sm ? unesc(sm[1]) : ''
@@ -64,10 +64,11 @@ export function transform(html) {
     if (/(^|;)\s*height:\s*100%/.test(st)) style.height = '100%'
     if (/(^|;)\s*width:\s*100%/.test(st)) style.width = '100%'
     const left = attr(open, 'data-icon-left'), right = attr(open, 'data-icon-right')
+    const noLink = label === 'Buscar Según tus Necesidades' // opens the search in place: a <button>
     const id = attr(open, 'data-framer-variant')
     if (!id) return whole
     count++
-    let h = render(ui.FramerButton({ variantId: id, label, leftIcon: left, showLeft: !!left, rightIcon: right, showRight: !!right, style: Object.keys(style).length ? style : undefined, Link, As: 'a', href, newTab: target === '_blank' }))
+    let h = render(ui.FramerButton({ variantId: id, label, leftIcon: left, showLeft: !!left, rightIcon: right, showRight: !!right, style: Object.keys(style).length ? style : undefined, Link, As: 'a', href: noLink ? undefined : href, onClick: noLink ? () => {} : undefined, newTab: target === '_blank' }))
     if (rel && !/\srel=/.test(h)) h = h.replace('<a ', `<a rel="${esc(rel)}" `)
     return h
   })
@@ -88,13 +89,16 @@ export function transform(html) {
     let h = render(vnode)
     if (label === 'Todos los Productos') {
       // its sibling, added in the home page module, rendered here too so the server HTML matches
-      h += '<!--/$--><!--$-->' + render(ui.FramerButton({ variantId: 'ZwAZBC7mR', label: 'Buscar Según tus Necesidades', leftIcon: 'MagnifyingGlass', showLeft: true, style: Object.keys(style).length ? style : undefined, Link, As: 'a', href }))
+      h += '<!--/$-->' + render(ui.FramerButton({ variantId: 'ZwAZBC7mR', label: 'Buscar Según tus Necesidades', leftIcon: 'MagnifyingGlass', showLeft: true, style: Object.keys(style).length ? style : undefined, Link, As: 'a', onClick: () => {} }))
     }
     if (rel && !/\srel=/.test(h)) h = h.replace('<a ', `<a rel="${esc(rel)}" `)
     count++
     return h
   })
-  return { out, count, unknown: [...unknown] }
+  // A <button> (no link) has no Framer Link around it, so no <!--$--> boundary of its own:
+  // keep it right after the previous button's boundary instead of inside one.
+  const fixed = out.replace(/(<!--\/\$-->)(?:<!--\$-->)?(<button data-slot="button"[^>]*>[\s\S]*?<\/button>)<!--\/\$-->/g, '$1$2')
+  return { out: fixed, count, unknown: [...unknown] }
 }
 
 if (process.argv[2] === 'run') {

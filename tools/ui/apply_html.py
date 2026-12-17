@@ -17,8 +17,8 @@ def current(name):
     return c[0] if len(c) == 1 else name
 link = f'<link rel="stylesheet" href="https://www.barracamaciel.com/assets/{names["css"]}" data-bm-ui>'
 keep = ('.framer-wJiH6 .framer-1kp8ake{gap:48px!important}.framer-wJiH6 .framer-1rj4e37-container{display:flex!important;flex-direction:row;gap:16px;height:auto!important}'
-        '.framer-wJiH6 .framer-1rj4e37-container>a{height:45px!important;width:auto!important}'
-        '@media (max-width:809.98px){.framer-wJiH6 .framer-1rj4e37-container{flex-direction:column;width:100%!important}.framer-wJiH6 .framer-1rj4e37-container>a{width:100%!important}}')
+        '.framer-wJiH6 .framer-1rj4e37-container>*{height:45px!important;width:auto!important}'
+        '@media (max-width:809.98px){.framer-wJiH6 .framer-1rj4e37-container{flex-direction:column;width:100%!important}.framer-wJiH6 .framer-1rj4e37-container>*{width:100%!important}}')
 for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT).decode().split():
     p = os.path.join(ROOT, f); h = open(p, encoding='utf-8').read()
     h = re.sub(r'sites/7kv7slIwTPK6h18Zv5Alqq/([\w.-]+\.mjs)', lambda m: 'sites/7kv7slIwTPK6h18Zv5Alqq/' + current(m.group(1)), h)
