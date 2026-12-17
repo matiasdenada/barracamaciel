@@ -34,7 +34,7 @@ for url, v in src.items():
     title = v['h2'][0].replace('ViItalpro', 'Vitalpro')
     if line == 'vitalpro': title += ' ' + tags[0]
     pct = prot.split('%')[0].strip()
-    desc = f"{pct}% proteína · {' y '.join(tags)}. {para}"
+    desc = f"{pct}% Proteína · {' y '.join(tags)}. {para}"
     lname, ldesc = LINES[line]
     kw = ' '.join([lname, ' '.join(tags), prot, EXTRA[line]])
     body = body + [ldesc, SYN]
@@ -51,7 +51,7 @@ out['/'] = entry('/', 'Inicio · Barraca Maciel',
     'habilitacion buenas practicas planta testimonios clientes opiniones contacto whatsapp telefono email direccion florida uruguay',
     [x for x in home[4:17] if x not in ('Contáctanos', 'Ver Nuestros Productos')])
 
-name = 'searchIndex-bmSmart0004.json'
+name = 'searchIndex-bmSmart0005.json'
 for k in out: out[k]['image'] = THUMBS.get(k, '')
 json.dump(out, open(S + name, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'entries ->', name)
