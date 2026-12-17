@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { ProductCard } from '@/components/products/product-card'
@@ -13,6 +13,22 @@ type Line = (typeof Catalog)[number]
 // /productos: chips to show all lines or just one, then the line sections.
 export function CatalogView({ catalog }: { catalog: Line[] }) {
   const [filter, setFilter] = useState('todas')
+  const scroller = useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = useState({ left: false, right: false })
+
+  const updateEdges = useCallback(() => {
+    const el = scroller.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setEdges({ left: el.scrollLeft > 1, right: max > 1 && el.scrollLeft < max - 1 })
+  }, [])
+
+  useEffect(() => {
+    updateEdges()
+    const ro = new ResizeObserver(updateEdges)
+    if (scroller.current) ro.observe(scroller.current)
+    return () => ro.disconnect()
+  }, [updateEdges])
 
   // Links like /productos#henoplus-linea keep working: they show all lines and scroll there.
   useEffect(() => {
@@ -28,7 +44,12 @@ export function CatalogView({ catalog }: { catalog: Line[] }) {
   return (
     <>
       <div className="flex justify-center bg-white px-5 pb-4 md:px-8 lg:px-[50px]">
-        <div className="-mx-5 w-[calc(100%+40px)] max-w-[1000px] overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:w-full md:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="relative -mx-5 w-[calc(100%+40px)] max-w-[1000px] md:mx-0 md:w-full">
+          <div
+            ref={scroller}
+            onScroll={updateEdges}
+            className="overflow-x-auto px-5 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden"
+          >
           <ToggleGroup
             type="single"
             value={filter}
@@ -43,6 +64,22 @@ export function CatalogView({ catalog }: { catalog: Line[] }) {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+          </div>
+          {/* Fades on the sides when the chips overflow (phones) */}
+          <div
+            aria-hidden
+            className={cn(
+              'pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent transition-opacity duration-200',
+              edges.left ? 'opacity-100' : 'opacity-0'
+            )}
+          />
+          <div
+            aria-hidden
+            className={cn(
+              'pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent transition-opacity duration-200',
+              edges.right ? 'opacity-100' : 'opacity-0'
+            )}
+          />
         </div>
       </div>
 

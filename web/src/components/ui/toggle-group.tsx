@@ -13,7 +13,8 @@ const toggleVariants = cva(
   {
     variants: {
       variant: {
-        chip: 'bg-background text-primary inset-ring inset-ring-primary/20 hover:inset-ring-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:inset-ring-primary data-[state=on]:hover:bg-primary-hover'
+        // Off = low-emphasis outline button, on = default (primary) button
+        chip: 'bg-background text-primary inset-ring inset-ring-primary/20 hover:inset-ring-primary active:bg-primary/6 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:inset-ring-primary data-[state=on]:hover:bg-primary-hover'
       },
       size: {
         default: 'h-[37px] px-4 py-2 font-sans-lf text-[16px] leading-[21px]'

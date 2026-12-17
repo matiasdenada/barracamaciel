@@ -28,11 +28,11 @@ export default function ProductosPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
               <h1 className="type-h2 flex-1">Nuestros productos</h1>
-              <OpenSearchButton variant="outline" aria-label="Buscar Según tus Necesidades" className="w-[45px] px-0 md:hidden">
+              <OpenSearchButton variant="outline" emphasis="low" aria-label="Buscar Según tus Necesidades" className="w-[45px] px-0 md:hidden">
                 <Search className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
               </OpenSearchButton>
             </div>
-            <OpenSearchButton variant="outline" size="sm" className="self-start max-md:hidden">
+            <OpenSearchButton variant="outline" emphasis="low" size="sm" className="self-start max-md:hidden">
               <Search className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
               <span>Buscar Según tus Necesidades</span>
             </OpenSearchButton>

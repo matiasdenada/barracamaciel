@@ -21,9 +21,21 @@ const buttonVariants = cva(
           "h-[45px] gap-3 px-6 py-4 font-sans text-[18px] leading-[27px] [&_svg:not([class*='size-'])]:size-5",
         sm: "h-[37px] gap-3 px-4 py-2 font-sans-lf text-[14px] leading-[21px] [&_svg:not([class*='size-'])]:size-4",
         icon: "size-[45px] w-12 [&_svg:not([class*='size-'])]:size-5"
+      },
+      // How loud an outline button is. Only meaningful with variant="outline" (see the props type below).
+      emphasis: {
+        default: '',
+        low: ''
       }
     },
     compoundVariants: [
+      {
+        // Low emphasis outline: light border that darkens on hover; no fill.
+        variant: 'outline',
+        emphasis: 'low',
+        class:
+          'inset-ring-primary/20 hover:bg-background hover:text-primary hover:inset-ring-primary active:bg-primary/6'
+      },
       { variant: 'outline', size: 'sm', class: 'hover:bg-primary-hover' },
       {
         variant: 'outline',
@@ -41,28 +53,35 @@ const buttonVariants = cva(
         class: 'h-auto gap-0.5 px-0 py-2 font-sans text-[18px] leading-[27px] [&_svg]:text-primary'
       }
     ],
-    defaultVariants: { variant: 'default', size: 'default' }
+    defaultVariants: { variant: 'default', size: 'default', emphasis: 'default' }
   }
 )
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
+type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>['variant']>
+
+// `emphasis` is accepted only together with variant="outline"; TypeScript rejects it on any other variant.
+type VariantProp =
+  | { variant: 'outline'; emphasis?: 'default' | 'low' }
+  | { variant?: Exclude<ButtonVariant, 'outline'>; emphasis?: never }
+
+type ButtonProps = React.ComponentProps<'button'> &
+  Pick<VariantProps<typeof buttonVariants>, 'size'> &
+  VariantProp & {
     asChild?: boolean
-  }) {
+  }
+
+function Button({ className, variant, size, emphasis, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : 'button'
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-variant={variant ?? 'default'}
+      data-emphasis={variant === 'outline' ? (emphasis ?? 'default') : undefined}
+      className={cn(buttonVariants({ variant, size, emphasis, className }))}
       {...props}
     />
   )
 }
 
 export { Button, buttonVariants }
+export type { ButtonProps }
