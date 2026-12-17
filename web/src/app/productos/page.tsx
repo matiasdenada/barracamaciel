@@ -4,7 +4,7 @@ import { Search } from 'lucide-react'
 import { CatalogView } from '@/components/products/catalog-view'
 import { OpenSearchButton } from '@/components/search/open-search-button'
 import { catalog } from '@/content/catalog'
-import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
+import { LUCIDE_STROKE_MD_CLASS, LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
 export const metadata: Metadata = {
   title: 'Productos - Barraca Maciel - Alimentos Premium para Ganado de Carne y Leche',
@@ -25,11 +25,16 @@ export default function ProductosPage() {
 
       <section className="flex justify-center bg-white px-5 pt-14 pb-6 md:px-8 md:pb-8 lg:px-[50px] lg:pt-16">
         <div className="flex w-full max-w-[1000px] flex-col gap-8">
-          <div className="flex items-center gap-2.5">
-            <h1 className="type-h2 flex-1">Nuestros productos</h1>
-            <OpenSearchButton variant="outline" className="max-md:w-[45px] max-md:px-0">
-              <Search className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
-              <span className="max-md:sr-only">Buscar Según tus Necesidades</span>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2.5">
+              <h1 className="type-h2 flex-1">Nuestros productos</h1>
+              <OpenSearchButton variant="outline" aria-label="Buscar Según tus Necesidades" className="w-[45px] px-0 md:hidden">
+                <Search className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
+              </OpenSearchButton>
+            </div>
+            <OpenSearchButton variant="outline" size="sm" className="self-start max-md:hidden">
+              <Search className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+              <span>Buscar Según tus Necesidades</span>
             </OpenSearchButton>
           </div>
           <p className="font-sans text-[18px] leading-[27px] md:max-w-[660px] lg:text-[21.33px] lg:leading-[32px]">
