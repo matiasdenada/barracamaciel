@@ -35,4 +35,15 @@ for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT).decode
     if f == 'productos/vitalpro/vitalpro-16-autoconsumo/index.html':
         h = h.replace('>Vitalpro 16<', '>Vitalpro\u00a016<')
     open(p, 'w', encoding='utf-8').write(h)
+# Page-specific styles must be on every page: Framer switches pages in the browser
+# (e.g. logo click from /productos) without loading the target page's <head>.
+# Their selectors are scoped to each page's root class, so they don't leak.
+SHARED = {'data-home-order': 'index.html', 'data-products-ctas': 'index.html', 'data-productos-mobile': 'productos/index.html'}
+src = {k: re.search(r'<style %s>.*?</style>' % k, open(os.path.join(ROOT, v), encoding='utf-8').read(), re.S).group(0) for k, v in SHARED.items()}
+for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT).decode().split():
+    p = os.path.join(ROOT, f); h = open(p, encoding='utf-8').read()
+    for k, block in src.items():
+        h = re.sub(r'<style %s>.*?</style>' % k, '', h, flags=re.S)
+        h = h.replace('<style data-poster>', block + '<style data-poster>', 1)
+    open(p, 'w', encoding='utf-8').write(h)
 subprocess.check_call(['node', 'ssr.mjs', 'run'], cwd=os.path.join(ROOT, 'tools/ui'))
