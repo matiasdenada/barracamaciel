@@ -172,7 +172,7 @@ export function SearchDialog() {
                     <p className="line-clamp-2 font-sans text-[13px] leading-[1.3] text-[#6e6e6c] md:text-[14px]">
                       {highlight(r.description, query).map((p, k) =>
                         p.match ? (
-                          <strong key={k} className="font-normal text-ink">
+                          <strong key={k} className="font-heading-lf font-normal text-ink">
                             {p.text}
                           </strong>
                         ) : (
