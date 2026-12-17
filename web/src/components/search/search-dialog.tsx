@@ -153,7 +153,7 @@ export function SearchDialog() {
         {results.length > 0 && (
           <ul
             ref={listRef}
-            className="flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-none md:border-t"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-initial md:border-t"
           >
             {results.map((r, i) => (
               <li key={r.url}>
