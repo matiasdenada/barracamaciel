@@ -30,13 +30,9 @@ export default function ProductosPage() {
         <div className="flex w-full max-w-[1000px] flex-col gap-8">
           <div className="flex items-center gap-2.5">
             <h1 className="type-h2 flex-1">Nuestros productos</h1>
-            <OpenSearchButton
-              variant="outline"
-              size="icon"
-              aria-label="Buscar productos"
-              className="size-11 inset-ring-[rgba(33,33,33,0.22)] hover:inset-ring-[rgba(33,33,33,0.22)]"
-            >
+            <OpenSearchButton variant="outline" className="max-md:w-[45px] max-md:px-0">
               <Search className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
+              <span className="max-md:sr-only">Buscar Según tus Necesidades</span>
             </OpenSearchButton>
           </div>
           <p className="font-sans text-[18px] leading-[27px] md:max-w-[660px] lg:text-[21.33px] lg:leading-[32px]">
