@@ -1,107 +1,131 @@
-"use client";
+'use client'
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Search, X, XCircle } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Search, X, XCircle } from 'lucide-react'
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button'
 
-import { cn } from "@/lib/utils";
-import { highlight, search, type SearchResult } from "@/lib/search";
-import {
-  LUCIDE_STROKE_MD_24_CLASS,
-  LUCIDE_STROKE_MD_CLASS,
-} from "@/utils/lucideIconStrokeClass";
-import { registerSearch } from "./store";
+import { cn } from '@/lib/utils'
+import { highlight, search, type SearchResult } from '@/lib/search'
+import { LUCIDE_STROKE_MD_24_CLASS, LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
+import { registerSearch } from './store'
 
 export function SearchDialog() {
-  const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
-  const results = useMemo(() => search(query), [query]);
+  const router = useRouter()
+  const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const results = useMemo(() => search(query), [query])
 
   useEffect(() => {
     registerSearch({
       open: () => {
-        setOpen(true);
-        inputRef.current?.focus({ preventScroll: true });
-      },
-    });
+        setOpen(true)
+        inputRef.current?.focus({ preventScroll: true })
+      }
+    })
     // /productos?buscar=1 (old links, and the fallback) opens the search on load.
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("buscar")) {
-      url.searchParams.delete("buscar");
-      history.replaceState(
-        history.state,
-        "",
-        url.pathname + url.search + url.hash,
-      );
-      setOpen(true);
-      inputRef.current?.focus({ preventScroll: true });
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('buscar')) {
+      url.searchParams.delete('buscar')
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash)
+      setOpen(true)
+      inputRef.current?.focus({ preventScroll: true })
     }
-    return () => registerSearch(null);
-  }, []);
+    return () => registerSearch(null)
+  }, [])
 
-  useEffect(() => setActive(0), [query]);
+  useEffect(() => setActive(0), [query])
 
+  // Lock the page while search is open. iOS Safari ignores overflow:hidden on body, so the page is
+  // pinned with position:fixed (and put back where it was on close).
   useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!open) return
+    const y = window.scrollY
+    const b = document.body.style
+    const prev = { position: b.position, top: b.top, left: b.left, right: b.right, overflow: b.overflow }
+    Object.assign(b, { position: 'fixed', top: `-${y}px`, left: '0', right: '0', overflow: 'hidden' })
+    const html = document.documentElement.style
+    const prevOverscroll = html.overscrollBehavior
+    html.overscrollBehavior = 'none'
     return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
+      html.overscrollBehavior = prevOverscroll
+      Object.assign(b, prev)
+      window.scrollTo(0, y)
+    }
+  }, [open])
+
+  // Phones: keep the sheet exactly the size and position of the visible area, also while the
+  // keyboard is open (iOS shrinks and shifts the visual viewport instead of the layout one).
+  const sheetRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!open || !vv) return
+    const sync = () => {
+      const el = sheetRef.current
+      if (!el) return
+      el.style.setProperty('--vvh', `${vv.height}px`)
+      el.style.setProperty('--vvt', `${vv.offsetTop}px`)
+    }
+    sync()
+    vv.addEventListener('resize', sync)
+    vv.addEventListener('scroll', sync)
+    return () => {
+      vv.removeEventListener('resize', sync)
+      vv.removeEventListener('scroll', sync)
+    }
+  }, [open])
 
   useEffect(() => {
-    listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
-  }, [active]);
+    listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' })
+  }, [active])
 
   function close() {
-    setOpen(false);
-    setQuery("");
-    inputRef.current?.blur();
+    setOpen(false)
+    setQuery('')
+    inputRef.current?.blur()
   }
 
   function go(r: SearchResult) {
-    close();
-    router.push(r.url);
+    close()
+    router.push(r.url)
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActive((a) => Math.min(a + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActive((a) => Math.max(a - 1, 0));
-    } else if (e.key === "Enter" && results[active]) {
-      e.preventDefault();
-      go(results[active]);
+    if (e.key === 'Escape') close()
+    else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActive((a) => Math.min(a + 1, results.length - 1))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActive((a) => Math.max(a - 1, 0))
+    } else if (e.key === 'Enter' && results[active]) {
+      e.preventDefault()
+      go(results[active])
     }
   }
 
   return (
     <div
       className={cn(
-        "fixed inset-0 z-50 transition-opacity duration-200",
-        open ? "opacity-100" : "pointer-events-none opacity-0",
+        'fixed inset-0 z-50 transition-opacity duration-200',
+        open ? 'opacity-100' : 'pointer-events-none opacity-0'
       )}
       aria-hidden={!open}
     >
-      <div className="absolute inset-0 bg-black/70" onClick={close} />
+      <div className="absolute inset-0 touch-none bg-black/70" onClick={close} />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Buscar productos"
-        className="absolute inset-0 flex h-dvh flex-col overflow-hidden bg-white font-sans text-ink md:inset-auto md:top-[min(195px,22vh)] md:left-1/2 md:h-auto md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px] md:shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
+        ref={sheetRef}
+        className="absolute inset-x-0 top-[var(--vvt,0px)] flex h-[var(--vvh,100dvh)] flex-col overflow-hidden overscroll-none bg-white font-sans text-ink md:inset-auto md:top-[min(195px,22vh)] md:left-1/2 md:h-auto md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px] md:shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
       >
         {/* Phones: full-screen sheet with a title bar */}
-        <div className="relative flex h-14 shrink-0 items-center justify-center px-2 md:hidden">
+        <div className="relative flex h-14 shrink-0 touch-none items-center justify-center px-2 md:hidden">
           <Button
             type="button"
             variant="ghost"
@@ -112,15 +136,10 @@ export function SearchDialog() {
           >
             <X className={`size-6 ${LUCIDE_STROKE_MD_24_CLASS}`} />
           </Button>
-          <p className="font-heading text-[20px] leading-[28px]">
-            Buscar Productos
-          </p>
+          <p className="font-heading text-[20px] leading-[28px]">Buscar Productos</p>
         </div>
-        <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0">
-          <Search
-            className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`}
-            aria-hidden="true"
-          />
+        <div className="mx-4 mt-1 mb-3 flex h-[52px] shrink-0 touch-none items-center gap-3 rounded-xl bg-white px-4 inset-ring inset-ring-ink/20 md:m-0 md:h-14 md:rounded-none md:px-5 md:py-3 md:inset-ring-0">
+          <Search className={`size-[18px] shrink-0 ${LUCIDE_STROKE_MD_CLASS}`} aria-hidden="true" />
           <input
             ref={inputRef}
             tabIndex={open ? 0 : -1}
@@ -141,8 +160,8 @@ export function SearchDialog() {
               aria-label="Borrar búsqueda"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
-                setQuery("");
-                inputRef.current?.focus();
+                setQuery('')
+                inputRef.current?.focus()
               }}
               className="hit-target cursor-pointer text-ink"
             >
@@ -150,25 +169,26 @@ export function SearchDialog() {
             </button>
           )}
         </div>
+        {results.length === 0 && <div aria-hidden className="flex-1 touch-none md:hidden" />}
         {results.length > 0 && (
           <ul
             ref={listRef}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-initial md:border-t"
+            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-initial md:border-t"
           >
             {results.map((r, i) => (
               <li key={r.url}>
                 <a
                   href={r.url}
                   onClick={(e) => {
-                    e.preventDefault();
-                    go(r);
+                    e.preventDefault()
+                    go(r)
                   }}
                   onMouseMove={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   className={cn(
-                    "relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5",
-                    r.variant === "all" && "bg-[#f5f5f3]",
-                    i === active && "bg-[#212123]/6",
+                    'relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5',
+                    r.variant === 'all' && 'bg-[#f5f5f3]',
+                    i === active && 'bg-[#212123]/6'
                   )}
                 >
                   {r.image && (
@@ -177,12 +197,8 @@ export function SearchDialog() {
                       src={r.image}
                       alt=""
                       onError={(e) => {
-                        if (
-                          r.fallbackImage &&
-                          e.currentTarget.src !==
-                            location.origin + r.fallbackImage
-                        )
-                          e.currentTarget.src = r.fallbackImage;
+                        if (r.fallbackImage && e.currentTarget.src !== location.origin + r.fallbackImage)
+                          e.currentTarget.src = r.fallbackImage
                       }}
                       className="size-[59px] flex-none rounded-[10px] bg-sand object-cover md:size-[65px]"
                     />
@@ -196,21 +212,18 @@ export function SearchDialog() {
                           </strong>
                         ) : (
                           p.text
-                        ),
+                        )
                       )}
                     </h3>
                     <p className="line-clamp-2 font-sans text-[13px] leading-[1.3] text-[#6e6e6c] md:text-[14px]">
                       {highlight(r.description, query).map((p, k) =>
                         p.match ? (
-                          <strong
-                            key={k}
-                            className="font-heading-lf font-normal text-ink"
-                          >
+                          <strong key={k} className="font-heading-lf font-normal text-ink">
                             {p.text}
                           </strong>
                         ) : (
                           p.text
-                        ),
+                        )
                       )}
                     </p>
                   </div>
@@ -221,5 +234,5 @@ export function SearchDialog() {
         )}
       </div>
     </div>
-  );
+  )
 }
