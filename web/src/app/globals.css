@@ -2,9 +2,19 @@
 
 /* Barraca Maciel — design tokens taken from the Framer site */
 
+/* Numbers always use lining (uppercase-height) figures. Scala Sans has no OpenType features, so
+   font-variant-numeric can't switch them; instead the digits 0–9 of the regular and bold faces
+   come from their LF files, and every other character from the original files. */
 @font-face {
   font-family: 'Scala Sans Regular';
   src: url('/fonts/scala-sans-regular.otf') format('opentype');
+  unicode-range: U+0000-002F, U+003A-10FFFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Scala Sans Regular';
+  src: url('/fonts/scala-sans-regular-lf.otf') format('opentype');
+  unicode-range: U+0030-0039;
   font-display: swap;
 }
 @font-face {
@@ -20,6 +30,13 @@
 @font-face {
   font-family: 'ScalaSans Bold';
   src: url('/fonts/scala-sans-bold.otf') format('opentype');
+  unicode-range: U+0000-002F, U+003A-10FFFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ScalaSans Bold';
+  src: url('/fonts/scala-sans-bold-lf.otf') format('opentype');
+  unicode-range: U+0030-0039;
   font-display: swap;
 }
 @font-face {
