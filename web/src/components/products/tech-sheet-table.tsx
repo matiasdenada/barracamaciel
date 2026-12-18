@@ -87,8 +87,8 @@ export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; tech
                   >
                     {g.title}
                     {g.note && (
-                      <span className="block font-sans text-[14px] text-black/60 italic md:ml-2 md:inline">
-                        {g.note}
+                      <span className="block font-sans text-[14px] text-black/60 md:ml-2 md:inline">
+                        ({g.note})
                       </span>
                     )}
                   </th>
