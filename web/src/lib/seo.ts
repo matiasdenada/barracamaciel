@@ -49,16 +49,12 @@ export function pageMetadata({
 const lineOf = (p: Product) => lines.find((l) => l.slug === p.line)!
 
 // Google shows ~60 characters of a title and ~155 of a description.
-const TITLE_MAX = 65
 const DESC_MAX = 155
 
 export function productTitle(p: Product) {
-  const name = productFullName(p)
-  const tags = [...new Set(p.tags)].join(' y ')
-  // Vitalpro names already include the delivery type; others get it when it fits.
-  const withTags = `${name} - ${p.protein}, ${tags} | ${site.name}`
-  const short = `${name} - ${p.protein} | ${site.name}`
-  return name !== p.name || withTags.length > TITLE_MAX ? short : withTags
+  // "Suministro Diario" is shortened in titles only, to stay within what Google shows.
+  const name = productFullName(p).replace('Suministro Diario', 'Sum. Diario')
+  return `${name}: ${p.titleUse} | ${site.name}`
 }
 
 /** "Name: what it's for. Protein, delivery." then whole sentences of the product text while they fit. */

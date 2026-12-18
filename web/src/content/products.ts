@@ -11,6 +11,8 @@ export type Product = {
   images: string[]
   cardImage: string
   techSheet: string | null
+  /** Short "what it's for" used in the page title (Google shows ~60 characters). */
+  titleUse: string
 }
 
 export type LineSlug = 'dasein' | 'versaprot' | 'bovigrand' | 'henoplus' | 'vitalpro'
@@ -18,6 +20,7 @@ export type LineSlug = 'dasein' | 'versaprot' | 'bovigrand' | 'henoplus' | 'vita
 export const products: Product[] = [
   {
     slug: 'dasein-16',
+    titleUse: 'Ración para recría de terneras y destete',
     line: 'dasein',
     href: '/productos/dasein/dasein-16',
     name: 'Daseín 16',
@@ -32,6 +35,7 @@ export const products: Product[] = [
   },
   {
     slug: 'dasein-18',
+    titleUse: 'Ración para cría de terneras y destete',
     line: 'dasein',
     href: '/productos/dasein/dasein-18',
     name: 'Daseín 18',
@@ -46,6 +50,7 @@ export const products: Product[] = [
   },
   {
     slug: 'dasein-21',
+    titleUse: 'Ración para destete precoz de terneros',
     line: 'dasein',
     href: '/productos/dasein/dasein-21',
     name: 'Daseín 21',
@@ -60,6 +65,7 @@ export const products: Product[] = [
   },
   {
     slug: 'versaprot',
+    titleUse: 'Concentrado proteico para ganado y recría',
     line: 'versaprot',
     href: '/productos/versaprot/versaprot',
     name: 'Versaprot',
@@ -74,6 +80,7 @@ export const products: Product[] = [
   },
   {
     slug: 'versaprot-terneros',
+    titleUse: 'Concentrado para terneros',
     line: 'versaprot',
     href: '/productos/versaprot/versaprot-terneros',
     name: 'Versaprot Terneros',
@@ -88,6 +95,7 @@ export const products: Product[] = [
   },
   {
     slug: 'bovigrand',
+    titleUse: 'Ración para mantenimiento y engorde',
     line: 'bovigrand',
     href: '/productos/bovigrand/bovigrand',
     name: 'Bovigrand',
@@ -102,6 +110,7 @@ export const products: Product[] = [
   },
   {
     slug: 'bovigrand-embarque',
+    titleUse: 'Ración para ganado en barco',
     line: 'bovigrand',
     href: '/productos/bovigrand/bovigrand-embarque',
     name: 'Bovigrand Embarque',
@@ -116,6 +125,7 @@ export const products: Product[] = [
   },
   {
     slug: 'henoplus-14',
+    titleUse: 'Ración con fibra para destete',
     line: 'henoplus',
     href: '/productos/henoplus/henoplus-14',
     name: 'Henoplus 14',
@@ -130,6 +140,7 @@ export const products: Product[] = [
   },
   {
     slug: 'henoplus-16',
+    titleUse: 'Ración con fibra para destete y recría',
     line: 'henoplus',
     href: '/productos/henoplus/henoplus-16',
     name: 'Henoplus 16',
@@ -144,6 +155,7 @@ export const products: Product[] = [
   },
   {
     slug: 'henoplus-18',
+    titleUse: 'Ración con fibra para destete precoz',
     line: 'henoplus',
     href: '/productos/henoplus/henoplus-18',
     name: 'Henoplus 18',
@@ -158,6 +170,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-14-autoconsumo',
+    titleUse: 'Ración para recría de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-14-autoconsumo',
     name: 'Vitalpro 14',
@@ -172,6 +185,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-14-suministro-diaro',
+    titleUse: 'Ración para recría de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-14-suministro-diaro',
     name: 'Vitalpro 14',
@@ -186,6 +200,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-16-autoconsumo',
+    titleUse: 'Ración para destete de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-16-autoconsumo',
     name: 'Vitalpro 16',
@@ -200,6 +215,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-16-suministro-diario',
+    titleUse: 'Ración para destete de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-16-suministro-diario',
     name: 'Vitalpro 16',
@@ -214,6 +230,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-18-autoconsumo',
+    titleUse: 'Ración para destete de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-18-autoconsumo',
     name: 'Vitalpro 18',
@@ -228,6 +245,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-18-suministro-diario',
+    titleUse: 'Ración para destete de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-18-suministro-diario',
     name: 'Vitalpro 18',
