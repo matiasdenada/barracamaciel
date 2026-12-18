@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { IconWhatsapp } from '@/components/icons/brand'
 import { Gallery } from '@/components/products/gallery'
 import { Tag } from '@/components/products/product-card'
+import { ScrollToLink } from '@/components/products/scroll-to-link'
 import { TechSheetTable } from '@/components/products/tech-sheet-table'
 import { LinesGrid } from '@/components/site/lines-grid'
 import { JsonLd } from '@/components/site/json-ld'
@@ -72,13 +73,22 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                   <span>Obtener Asesoriamento</span>
                 </a>
               </Button>
-              {p.techSheet && (
+              {techSheets[p.slug] ? (
                 <Button asChild variant="outline" size="sm">
-                  <a href={p.techSheet} target="_blank" rel="noopener">
+                  <ScrollToLink target="ficha-tecnica">
                     <span>Ver Ficha Técnica</span>
-                    <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
-                  </a>
+                    <ArrowDown className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+                  </ScrollToLink>
                 </Button>
+              ) : (
+                p.techSheet && (
+                  <Button asChild variant="outline" size="sm">
+                    <a href={p.techSheet} target="_blank" rel="noopener">
+                      <span>Ver Ficha Técnica</span>
+                      <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+                    </a>
+                  </Button>
+                )
               )}
             </div>
           </div>

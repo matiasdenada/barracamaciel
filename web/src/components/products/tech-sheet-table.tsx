@@ -37,7 +37,7 @@ function groupsFor(s: TechSheet): Group[] {
 
 export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; techSheetUrl: string | null }) {
   return (
-    <section id="ficha-tecnica" className="flex justify-center bg-white md:px-8 md:pb-16 lg:px-16">
+    <section id="ficha-tecnica" className="flex scroll-mt-24 justify-center bg-white md:px-8 md:pb-16 lg:px-16">
       <div className="flex w-full max-w-[1000px] flex-col gap-8 border-ink/8 bg-cream px-5 py-10 max-md:border-b md:rounded-2xl md:p-8">
         <div className="flex flex-col gap-3">
           <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">Ficha técnica</h2>
