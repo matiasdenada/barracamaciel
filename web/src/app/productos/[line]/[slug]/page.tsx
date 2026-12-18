@@ -6,11 +6,13 @@ import { Button } from '@/components/ui/button'
 import { IconWhatsapp } from '@/components/icons/brand'
 import { Gallery } from '@/components/products/gallery'
 import { Tag } from '@/components/products/product-card'
+import { TechSheetTable } from '@/components/products/tech-sheet-table'
 import { LinesGrid } from '@/components/site/lines-grid'
 import { JsonLd } from '@/components/site/json-ld'
 import { productFullName, products } from '@/content/products'
 import { breadcrumbJsonLd, pageMetadata, productDescription, productTitle } from '@/lib/seo'
 import { site } from '@/content/site'
+import { techSheets } from '@/content/tech-sheets'
 import { LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
 type Params = { line: string; slug: string }
@@ -85,6 +87,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           </div>
         </div>
       </section>
+
+      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} />}
 
       <section id="additional" className="flex justify-center bg-[#fafafa] px-5 py-16 md:px-8 lg:px-0">
         <div className="flex w-full max-w-[1000px] flex-col gap-10">
