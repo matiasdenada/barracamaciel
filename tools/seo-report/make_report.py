@@ -82,8 +82,7 @@ def table(title, rows, cols, note=None, empty='Sin datos esta semana.'):
     if rows:
         body = ''
         for r in rows:
-            cls = ' class="hl"' if r.get('highlight') else ''
-            body += f'<tr{cls}>' + ''.join(
+            body += '<tr>' + ''.join(
                 f'<td class="{c.get("cls", "")}">{c["fmt"](r.get(c["key"]))}</td>' for c in cols
             ) + '</tr>'
     else:
@@ -140,7 +139,6 @@ def build_html(d):
                 'Principales búsquedas',
                 d.get('queries', []),
                 q_cols,
-                note='Resaltadas: búsquedas sobre usos y animales (destete, recría, engorde, tambo…), las que apuntan los nuevos títulos.',
             )
             + table('Páginas de productos', d.get('pages', []), p_cols)
         )
@@ -187,8 +185,6 @@ table {{ width: 100%; border-collapse: collapse; }}
 th {{ text-align: left; font-family: 'ScalaBold'; font-weight: normal; font-size: 9pt; color: #535353; border-bottom: 1px solid {SAGE}; padding: 1.5mm 2mm; }}
 td {{ border-bottom: 1px solid #ebebe6; padding: 1.8mm 2mm; vertical-align: top; }}
 .n {{ text-align: right; white-space: nowrap; }}
-tr.hl td {{ background: {CREAM}; }}
-tr.hl td:first-child {{ font-family: 'ScalaBold'; }}
 td.empty {{ color: #6e6e6c; text-align: center; padding: 5mm; }}
 .note {{ font-size: 8.5pt; color: #6e6e6c; margin: 2mm 0 0; }}
 .sug ol {{ margin: 0; padding-left: 5mm; }}
