@@ -29,7 +29,9 @@ export function Footer() {
 
         <div className="flex w-full max-w-[1000px] flex-col gap-8 md:gap-14 lg:flex-row lg:items-center lg:gap-20">
           <div className="flex w-full flex-col gap-8 lg:w-[460px]">
-            <h2 className="font-heading-lf text-[32px] leading-[41.6px] lg:text-[47px] lg:leading-[61.1px]">Contáctanos</h2>
+            <h2 className="font-heading-lf text-[32px] leading-[41.6px] lg:text-[47px] lg:leading-[61.1px]">
+              Contáctanos
+            </h2>
             <ContactForm />
           </div>
 
@@ -50,16 +52,17 @@ export function Footer() {
                 </Button>
               </Info>
               <Info title="Dirección" className="max-md:order-1 md:order-4 md:col-span-2 lg:order-4 lg:col-span-2">
-                <a
-                  href={site.mapsUrl}
-                  target="_blank"
-                  rel="noopener"
-                  className="font-sans-lf text-[18px] leading-[27px] text-ink hover:text-primary-hover"
+                {/* Same link button as phone and email; two lines, so height and wrapping are freed up */}
+                <Button
+                  asChild
+                  variant="link"
+                  className="h-auto flex-col items-start gap-0 py-0 text-left whitespace-normal"
                 >
-                  {site.address[0]}
-                  <br />
-                  {site.address[1]}
-                </a>
+                  <a href={site.mapsUrl} target="_blank" rel="noopener">
+                    <span>{site.address[0]}</span>
+                    <span>{site.address[1]}</span>
+                  </a>
+                </Button>
               </Info>
               <Info title="Social" className="max-md:order-2 md:order-3 md:col-span-2 lg:order-3 lg:col-span-1">
                 <div className="flex gap-4">
@@ -97,7 +100,9 @@ export function Footer() {
 
         <div className="h-px w-full max-w-[1000px] bg-ink/15" />
 
-        <p className="py-2 text-center font-sans-lf text-[18px] leading-[27px]">Barraca Maciel © {new Date().getFullYear()}</p>
+        <p className="py-2 text-center font-sans-lf text-[18px] leading-[27px]">
+          Barraca Maciel © {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   )

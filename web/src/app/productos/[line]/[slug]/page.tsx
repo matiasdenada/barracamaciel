@@ -9,7 +9,7 @@ import { Tag } from '@/components/products/product-card'
 import { LinesGrid } from '@/components/site/lines-grid'
 import { JsonLd } from '@/components/site/json-ld'
 import { productFullName, products } from '@/content/products'
-import { breadcrumbJsonLd, pageMetadata, productDescription, productJsonLd, productTitle } from '@/lib/seo'
+import { breadcrumbJsonLd, pageMetadata, productDescription, productTitle } from '@/lib/seo'
 import { site } from '@/content/site'
 import { LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
@@ -42,7 +42,6 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     <>
       <JsonLd
         data={[
-          productJsonLd(p),
           breadcrumbJsonLd([
             { name: 'Inicio', path: '/' },
             { name: 'Productos', path: '/productos' },

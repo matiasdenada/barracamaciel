@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { lines } from '@/content/lines'
-import { productFullName, products, type Product } from '@/content/products'
+import { productFullName, type Product } from '@/content/products'
 import { site } from '@/content/site'
 
 export const SITE_URL = 'https://www.barracamaciel.com'
@@ -151,35 +151,5 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   }
 }
 
-export function productJsonLd(p: Product) {
-  const line = lineOf(p)
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${SITE_URL}${p.href}#product`,
-    name: productFullName(p),
-    url: `${SITE_URL}${p.href}`,
-    image: p.images.map((i) => `${SITE_URL}/images/${i}`),
-    description: [p.short.trim(), p.description.trim()].join(' '),
-    brand: { '@type': 'Brand', name: line.name },
-    manufacturer: { '@id': ORG_ID },
-    category: 'Alimento balanceado para ganado bovino',
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Proteína', value: p.protein.replace(/\s*Prote[ií]na/i, '') },
-      ...[...new Set(p.tags)].map((t) => ({ '@type': 'PropertyValue', name: 'Forma de suministro', value: t }))
-    ]
-  }
-}
-
-export function productListJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: products.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `${SITE_URL}${p.href}`,
-      name: productFullName(p)
-    }))
-  }
-}
+// Note: no schema.org Product markup. Google only accepts Product with a price, reviews or ratings,
+// which the site doesn't publish; without them it reports errors in Search Console.

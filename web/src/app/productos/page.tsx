@@ -4,7 +4,7 @@ import { CatalogView } from '@/components/products/catalog-view'
 import { OpenSearchButton } from '@/components/search/open-search-button'
 import { JsonLd } from '@/components/site/json-ld'
 import { catalog } from '@/content/catalog'
-import { breadcrumbJsonLd, pageMetadata, productListJsonLd } from '@/lib/seo'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
 import { LUCIDE_STROKE_MD_CLASS, LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
 export const metadata = pageMetadata({
@@ -18,13 +18,10 @@ export default function ProductosPage() {
   return (
     <>
       <JsonLd
-        data={[
-          breadcrumbJsonLd([
-            { name: 'Inicio', path: '/' },
-            { name: 'Productos', path: '/productos' }
-          ]),
-          productListJsonLd()
-        ]}
+        data={breadcrumbJsonLd([
+          { name: 'Inicio', path: '/' },
+          { name: 'Productos', path: '/productos' }
+        ])}
       />
       {/* Banner: as tall as the window allows minus 230px (header + a peek of the next section),
           never taller than the image's proportion, never shorter than 240/360px. The image is
