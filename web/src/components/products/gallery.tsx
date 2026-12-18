@@ -37,7 +37,10 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
       }}
     >
       <ul
-        className={cn('flex h-full gap-2.5', !dx && 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]')}
+        className={cn(
+          'flex h-full gap-2.5',
+          !dx && 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
+        )}
         style={{ transform: `translateX(calc(${-index} * (100% + 10px) + ${dx}px))` }}
       >
         {images.map((src, i) => (
@@ -66,9 +69,18 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
                 type="button"
                 aria-label={`Imagen ${i + 1}`}
                 onClick={() => go(i)}
-                className={cn('flex h-[30px] w-[25px] cursor-pointer items-center justify-center', i === 0 ? 'pl-2.5 pr-[5px]' : 'pr-2.5 pl-[5px]', i > 0 && i < n - 1 && 'px-[5px]')}
+                className={cn(
+                  'flex h-[30px] w-[25px] cursor-pointer items-center justify-center',
+                  i === 0 ? 'pl-2.5 pr-[5px]' : 'pr-2.5 pl-[5px]',
+                  i > 0 && i < n - 1 && 'px-[5px]'
+                )}
               >
-                <span className={cn('size-2.5 rounded-full bg-white transition-opacity', i === index ? 'opacity-100' : 'opacity-50')} />
+                <span
+                  className={cn(
+                    'size-2.5 rounded-full bg-white transition-opacity',
+                    i === index ? 'opacity-100' : 'opacity-50'
+                  )}
+                />
               </button>
             ))}
           </div>

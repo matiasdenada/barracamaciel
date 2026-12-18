@@ -1,5 +1,6 @@
 import { TriangleAlert } from 'lucide-react'
 
+import { CollapsibleFade } from '@/components/products/collapsible-fade'
 import type { TechSheet } from '@/content/tech-sheets'
 
 type Row = [string, string]
@@ -74,39 +75,43 @@ export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; tech
           </div>
         )}
 
-        <table className="w-full border-collapse text-left font-sans-lf text-[14px] leading-[21px] md:text-[15px] md:leading-[22.5px]">
-          {groupsFor(sheet).map((g) => (
-            <tbody key={g.title} className="border-t border-ink/15 first:border-t-0">
-              <tr>
-                <th
-                  colSpan={2}
-                  scope="colgroup"
-                  className="pt-8 pb-3 align-bottom font-heading-lf text-[18px] leading-[25px] font-normal [tbody:first-child_&]:pt-0"
-                >
-                  {g.title}
-                  {g.note && (
-                    <span className="block font-sans text-[14px] text-black/60 italic md:ml-2 md:inline">{g.note}</span>
-                  )}
-                </th>
-              </tr>
-              {g.rows.map(([label, value]) => (
-                <tr
-                  key={label}
-                  className={`border-t border-ink/10 max-md:flex max-md:py-2.5 ${g.numeric ? 'max-md:justify-between max-md:gap-4' : 'max-md:flex-col max-md:gap-0.5'}`}
-                >
-                  <th scope="row" className="font-normal text-black/60 md:w-[38%] md:py-2.5 md:pr-6 md:align-top">
-                    {label}
-                  </th>
-                  <td
-                    className={`text-ink md:py-2.5 md:align-top ${g.numeric ? 'max-md:shrink-0 max-md:text-right' : ''}`}
+        <CollapsibleFade id="ficha-tecnica-tabla">
+          <table className="w-full border-collapse text-left font-sans-lf text-[14px] leading-[21px] md:text-[15px] md:leading-[22.5px]">
+            {groupsFor(sheet).map((g) => (
+              <tbody key={g.title} className="border-t border-ink/15 first:border-t-0">
+                <tr>
+                  <th
+                    colSpan={2}
+                    scope="colgroup"
+                    className="pt-8 pb-3 align-bottom font-heading-lf text-[18px] leading-[25px] font-normal [tbody:first-child_&]:pt-0"
                   >
-                    {value}
-                  </td>
+                    {g.title}
+                    {g.note && (
+                      <span className="block font-sans text-[14px] text-black/60 italic md:ml-2 md:inline">
+                        {g.note}
+                      </span>
+                    )}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          ))}
-        </table>
+                {g.rows.map(([label, value]) => (
+                  <tr
+                    key={label}
+                    className={`border-t border-ink/10 max-md:flex max-md:py-2.5 ${g.numeric ? 'max-md:justify-between max-md:gap-4' : 'max-md:flex-col max-md:gap-0.5'}`}
+                  >
+                    <th scope="row" className="font-normal text-black/60 md:w-[38%] md:py-2.5 md:pr-6 md:align-top">
+                      {label}
+                    </th>
+                    <td
+                      className={`text-ink md:py-2.5 md:align-top ${g.numeric ? 'max-md:shrink-0 max-md:text-right' : ''}`}
+                    >
+                      {value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </CollapsibleFade>
       </div>
     </section>
   )
