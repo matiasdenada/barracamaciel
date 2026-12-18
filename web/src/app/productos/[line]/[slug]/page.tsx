@@ -7,7 +7,9 @@ import { IconWhatsapp } from '@/components/icons/brand'
 import { Gallery } from '@/components/products/gallery'
 import { Tag } from '@/components/products/product-card'
 import { LinesGrid } from '@/components/site/lines-grid'
-import { products } from '@/content/products'
+import { JsonLd } from '@/components/site/json-ld'
+import { productFullName, products } from '@/content/products'
+import { breadcrumbJsonLd, pageMetadata, productDescription, productJsonLd, productTitle } from '@/lib/seo'
 import { site } from '@/content/site'
 import { LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
@@ -24,13 +26,12 @@ const find = ({ line, slug }: Params) => products.find((p) => p.line === line &&
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const p = find(await params)
   if (!p) return {}
-  return {
-    title: p.seoTitle,
-    description: p.seoDescription,
-    alternates: { canonical: p.href },
-    openGraph: { title: p.seoTitle, description: p.seoDescription, images: [`/images/${p.images[0]}`] },
-    twitter: { card: 'summary_large_image', title: p.seoTitle, description: p.seoDescription, images: [`/images/${p.images[0]}`] }
-  }
+  return pageMetadata({
+    title: productTitle(p),
+    description: productDescription(p),
+    path: p.href,
+    image: `/og/${p.slug}.jpg`
+  })
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
@@ -39,11 +40,21 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <JsonLd
+        data={[
+          productJsonLd(p),
+          breadcrumbJsonLd([
+            { name: 'Inicio', path: '/' },
+            { name: 'Productos', path: '/productos' },
+            { name: productFullName(p), path: p.href }
+          ])
+        ]}
+      />
       <section className="flex justify-center bg-white px-5 pt-4 pb-16 md:px-8 md:pt-8 md:pb-28 lg:px-16 lg:pt-28">
         <div className="flex w-full max-w-[1000px] flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
           <div className="order-last flex flex-col gap-6 md:order-none lg:w-[468px]">
             <div className="flex flex-col gap-4">
-              <h1 className="type-h2">{p.name}</h1>
+              <h1 className="type-h2">{productFullName(p)}</h1>
               <div className="flex flex-wrap gap-2.5">
                 {[...p.tags, p.protein].map((t, i) => (
                   <Tag key={i}>{t}</Tag>

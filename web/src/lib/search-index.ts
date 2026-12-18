@@ -1,5 +1,5 @@
 import { lines } from '@/content/lines'
-import { products } from '@/content/products'
+import { productFullName, products } from '@/content/products'
 import pages from '@/content/search-pages.json'
 
 import type { SearchEntry } from './search'
@@ -19,11 +19,9 @@ const byLine = new Map(lines.map((l) => [l.slug, l]))
 const productEntries: SearchEntry[] = products.map((p) => {
   const line = byLine.get(p.line)!
   const tags = [...new Set(p.tags)]
-  // Several Vitalpro products share a name; tell them apart by delivery type.
-  const sameName = products.filter((o) => o.name === p.name).length > 1
   return {
     url: p.href,
-    title: sameName ? `${p.name} ${tags.join(' ')}` : p.name,
+    title: productFullName(p),
     description: `${p.protein} · ${tags.join(' y ')}. ${p.short.trim()}`,
     keywords: [line.name, ...tags, p.protein, line.searchKeywords].join(' '),
     p: [p.description, line.description, GENERIC],

@@ -19,11 +19,12 @@ export const normalize = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
-const tokens = (s: string) => normalize(s).split(/[^a-z0-9]+/).filter(Boolean)
+const tokens = (s: string) =>
+  normalize(s)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
 
-const STOP = new Set(
-  'de del la el los las y e o para con en a al un una por que se mi su lo'.split(' ')
-)
+const STOP = new Set('de del la el los las y e o para con en a al un una por que se mi su lo'.split(' '))
 
 function lev(a: string, b: string) {
   const d = Array.from({ length: b.length + 1 }, (_, i) => i)

@@ -1,19 +1,31 @@
-import type { Metadata } from 'next'
 import { Search } from 'lucide-react'
 
 import { CatalogView } from '@/components/products/catalog-view'
 import { OpenSearchButton } from '@/components/search/open-search-button'
+import { JsonLd } from '@/components/site/json-ld'
 import { catalog } from '@/content/catalog'
+import { breadcrumbJsonLd, pageMetadata, productListJsonLd } from '@/lib/seo'
 import { LUCIDE_STROKE_MD_CLASS, LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
 
-export const metadata: Metadata = {
-  title: 'Productos - Barraca Maciel - Alimentos Premium para Ganado de Carne y Leche',
-  alternates: { canonical: '/productos' }
-}
+export const metadata = pageMetadata({
+  title: 'Productos - Alimentos para Terneros y Bovinos | Barraca Maciel',
+  description:
+    'Cinco líneas de alimento para ganado vacuno: Daseín, Versaprot, Henoplus, Bovigrand y Vitalpro. Para terneros, recría, engorde y tambo, y fórmulas a medida.',
+  path: '/productos'
+})
 
 export default function ProductosPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: 'Inicio', path: '/' },
+            { name: 'Productos', path: '/productos' }
+          ]),
+          productListJsonLd()
+        ]}
+      />
       {/* Banner: as tall as the window allows minus 230px (header + a peek of the next section),
           never taller than the image's proportion, never shorter than 240/360px. The image is
           never cropped: it's centered with a safe margin on its own beige. */}
