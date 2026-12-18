@@ -58,8 +58,10 @@ export function SearchDialog() {
     }
   }, [open])
 
-  // Phones: keep the sheet exactly the size and position of the visible area, also while the
-  // keyboard is open (iOS shrinks and shifts the visual viewport instead of the layout one).
+  // Phones: the sheet starts at the top of the visible area (iOS shifts it when the keyboard opens)
+  // and always reaches the bottom of the screen, so the keyboard and its accessory bar sit on top of
+  // the sheet, never over the page. The results list gets bottom padding equal to whatever the
+  // keyboard covers, so the last results can still be scrolled into view.
   const sheetRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const vv = window.visualViewport
@@ -67,8 +69,9 @@ export function SearchDialog() {
     const sync = () => {
       const el = sheetRef.current
       if (!el) return
-      el.style.setProperty('--vvh', `${vv.height}px`)
+      const covered = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
       el.style.setProperty('--vvt', `${vv.offsetTop}px`)
+      el.style.setProperty('--kb', `${covered}px`)
     }
     sync()
     vv.addEventListener('resize', sync)
@@ -122,7 +125,7 @@ export function SearchDialog() {
         aria-modal="true"
         aria-label="Buscar productos"
         ref={sheetRef}
-        className="absolute inset-x-0 top-[var(--vvt,0px)] flex h-[var(--vvh,100dvh)] flex-col overflow-hidden overscroll-none bg-white font-sans text-ink md:inset-auto md:top-[min(195px,22vh)] md:left-1/2 md:h-auto md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px] md:shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
+        className="absolute inset-x-0 top-[var(--vvt,0px)] flex h-lvh flex-col overflow-hidden overscroll-none bg-white font-sans text-ink md:inset-auto md:top-[min(195px,22vh)] md:left-1/2 md:h-auto md:max-h-[min(570px,calc(100dvh-min(195px,22vh)))] md:w-[575px] md:-translate-x-1/2 md:rounded-[18px] md:shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
       >
         {/* Phones: full-screen sheet with a title bar */}
         <div className="relative flex h-14 shrink-0 touch-none items-center justify-center px-2 md:hidden">
@@ -173,7 +176,7 @@ export function SearchDialog() {
         {results.length > 0 && (
           <ul
             ref={listRef}
-            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] md:-mt-px md:flex-initial md:border-t"
+            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] pb-[var(--kb,0px)] md:pb-0 md:-mt-px md:flex-initial md:border-t"
           >
             {results.map((r, i) => (
               <li key={r.url}>
