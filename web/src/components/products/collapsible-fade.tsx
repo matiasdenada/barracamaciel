@@ -35,7 +35,7 @@ export function CollapsibleFade({ children, id }: { children: React.ReactNode; i
         {children}
       </div>
       {!open && (
-        <div className="absolute inset-x-0 bottom-0 flex h-40 items-end justify-center bg-gradient-to-b from-white/0 via-white/85 to-white md:items-center md:pt-10">
+        <div className="absolute inset-x-0 bottom-0 flex h-40 items-end justify-center bg-gradient-to-b from-cream/0 via-cream/85 to-cream md:items-center md:pt-10">
           <Button
             variant="outline"
             className="max-md:w-full"
