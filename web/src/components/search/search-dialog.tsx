@@ -40,6 +40,13 @@ export function SearchDialog() {
 
   useEffect(() => setActive(0), [query])
 
+  // Results are plain links (not <Link>), so warm the router for the top hits as they appear; the
+  // first tap then navigates instantly instead of closing the sheet and waiting on the network.
+  useEffect(() => {
+    if (!open) return
+    for (const r of results.slice(0, 6)) router.prefetch(r.url)
+  }, [open, results, router])
+
   // Lock the page while search is open. iOS Safari ignores overflow:hidden on body, so the page is
   // pinned with position:fixed (and put back where it was on close).
   useEffect(() => {
@@ -186,6 +193,7 @@ export function SearchDialog() {
                     e.preventDefault()
                     go(r)
                   }}
+                  onPointerDown={() => router.prefetch(r.url)}
                   onMouseMove={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   className={cn(
