@@ -167,9 +167,9 @@ body {{ margin: 0; font-family: 'Scala', sans-serif; color: {INK}; font-size: 10
 .page {{ padding: 0; }}
 header {{ background: {MINT}; padding: 14mm 16mm 10mm; display: flex; justify-content: space-between; align-items: flex-end; }}
 header img {{ height: 22mm; }}
-header .t {{ text-align: right; }}
+header .t {{ text-align: left; }}
 header .eyebrow {{ font-family: 'ScalaSC'; font-size: 10pt; letter-spacing: .02em; }}
-header h1 {{ font-family: 'ScalaBold'; font-size: 22pt; line-height: 1.15; margin: 1mm 0 1mm; }}
+header h1 {{ font-family: 'Scala'; font-weight: normal; font-size: 24pt; line-height: 1.15; margin: 1mm 0 1mm; }}
 header .range {{ font-size: 10.5pt; }}
 main {{ padding: 8mm 16mm 0; }}
 h2 {{ font-family: 'ScalaBold'; font-size: 13pt; margin: 0 0 3mm; }}
@@ -194,8 +194,8 @@ td.empty {{ color: #6e6e6c; text-align: center; padding: 5mm; }}
 .sug ol {{ margin: 0; padding-left: 5mm; }}
 .sug li {{ margin: 0 0 2mm; }}
 </style></head><body><div class="page">
-<header><img src="{LOGO.as_uri()}"><div class="t"><div class="eyebrow">Reporte semanal</div>
-<h1>Búsqueda de Google</h1><div class="range">{esc(d.get('period_label'))}</div></div></header>
+<header><div class="t"><div class="eyebrow">Reporte semanal</div>
+<h1>Búsqueda de Google</h1><div class="range">{esc(d.get('period_label'))}</div></div><img src="{LOGO.as_uri()}"></header>
 <main>{status_html}{summary_html}{perf}{idx_html}{sug_html}</main>
 </div></body></html>"""
 
