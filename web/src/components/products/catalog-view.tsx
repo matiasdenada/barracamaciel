@@ -73,7 +73,7 @@ export function CatalogView({ catalog, search }: { catalog: Line[]; search?: Rea
                 aria-label="Filtrar por línea"
                 className="w-max"
               >
-                <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+                <ToggleGroupItem value="todas">Todos</ToggleGroupItem>
                 {chipOrder.map((l) => (
                   <ToggleGroupItem key={l.line} value={l.line}>
                     {l.name}
