@@ -176,7 +176,7 @@ export function SearchDialog() {
         {results.length > 0 && (
           <ul
             ref={listRef}
-            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] pb-[var(--kb,0px)] md:pb-0 md:-mt-px md:flex-initial md:border-t"
+            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] pb-[calc(var(--kb,0px)+24px+env(safe-area-inset-bottom))] md:pb-0 md:-mt-px md:flex-initial md:border-t"
           >
             {results.map((r, i) => (
               <li key={r.url}>
