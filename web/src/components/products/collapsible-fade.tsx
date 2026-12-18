@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { LUCIDE_STROKE_SM_CLASS } from '@/utils/lucideIconStrokeClass'
+import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 
 // Shows the first third of its content with a fade and a "Mostrar más" button.
 // The full content is always in the HTML (clipped with max-height, never display:none),
@@ -36,9 +36,15 @@ export function CollapsibleFade({ children, id }: { children: React.ReactNode; i
       </div>
       {!open && (
         <div className="absolute inset-x-0 bottom-0 flex h-40 items-center justify-center bg-gradient-to-b from-white/0 via-white/85 to-white pt-10">
-          <Button variant="outline" size="sm" aria-expanded={false} aria-controls={id} onClick={() => setOpen(true)}>
+          <Button
+            variant="outline"
+            className="max-md:w-full"
+            aria-expanded={false}
+            aria-controls={id}
+            onClick={() => setOpen(true)}
+          >
             <span>Mostrar más</span>
-            <Plus className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+            <Plus className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
           </Button>
         </div>
       )}
