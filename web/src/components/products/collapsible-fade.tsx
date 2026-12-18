@@ -6,7 +6,7 @@ import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LUCIDE_STROKE_MD_CLASS } from '@/utils/lucideIconStrokeClass'
 
-// Shows the first third of its content with a fade and a "Mostrar más" button.
+// Shows the first third of its content with a fade and a "Leer Más" button.
 // The full content is always in the HTML (clipped with max-height, never display:none),
 // so search engines index all of it.
 export function CollapsibleFade({ children, id }: { children: React.ReactNode; id: string }) {
@@ -43,7 +43,7 @@ export function CollapsibleFade({ children, id }: { children: React.ReactNode; i
             aria-controls={id}
             onClick={() => setOpen(true)}
           >
-            <span>Mostrar más</span>
+            <span>Leer Más</span>
             <Plus className={`size-5 ${LUCIDE_STROKE_MD_CLASS}`} />
           </Button>
         </div>
