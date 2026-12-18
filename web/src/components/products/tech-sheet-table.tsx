@@ -41,7 +41,7 @@ export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; tech
       <div className="flex w-full max-w-[1000px] flex-col gap-8">
         <div className="flex flex-col gap-3">
           <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">Ficha técnica</h2>
-          <p className="font-sans-lf text-[14px] leading-[21px] text-black/70">
+          <p className="font-sans-lf text-[14px] leading-[21px] text-black/70 md:text-[15px] md:leading-[22.5px]">
             Datos de la ficha técnica oficial del producto
             {techSheetUrl && (
               <>
@@ -65,7 +65,7 @@ export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; tech
         {sheet.medicated && (
           <div
             role="note"
-            className="flex items-start gap-3 rounded-lg border border-ink/15 bg-cream px-4 py-3 font-sans-lf text-[14px] leading-[21px]"
+            className="flex items-start gap-3 rounded-lg border border-ink/8 bg-cream px-4 py-3 font-sans-lf text-[14px] leading-[21px] md:text-[15px] md:leading-[22.5px]"
           >
             <TriangleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden />
             <p>
