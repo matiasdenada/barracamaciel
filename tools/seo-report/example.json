@@ -1,0 +1,23 @@
+{
+  "period_label": "EJEMPLO — 15 al 21 de diciembre de 2026 (vs. 8 al 14)",
+  "generated_label": "22/12/2026",
+  "summary": [
+    "EJEMPLO con datos inventados, solo para mostrar el formato.",
+    "Las búsquedas sobre destete y recría empiezan a aparecer tras el cambio de títulos.",
+    "Todas las páginas del sitemap están indexadas."
+  ],
+  "totals": {"clicks": 42, "impressions": 1310, "ctr": 3.2, "position": 14.8},
+  "previous_totals": {"clicks": 35, "impressions": 1120, "ctr": 3.1, "position": 16.2},
+  "queries": [
+    {"query": "barraca maciel", "clicks": 21, "impressions": 64, "position": 1.2, "position_change": 0},
+    {"query": "racion destete terneros", "clicks": 3, "impressions": 88, "position": 11.4, "position_change": -5.1, "highlight": true},
+    {"query": "vitalpro", "clicks": 4, "impressions": 37, "position": 3.0, "position_change": -1.0},
+    {"query": "racion recria terneras", "clicks": 1, "impressions": 51, "position": 18.7, "position_change": 2.3, "highlight": true}
+  ],
+  "pages": [
+    {"page": "/productos/dasein/dasein-21", "clicks": 5, "impressions": 140, "position": 9.8},
+    {"page": "/productos/henoplus/henoplus-16", "clicks": 3, "impressions": 96, "position": 12.1}
+  ],
+  "indexing": {"Páginas indexadas": "18", "No indexadas": "0", "Sitemap /sitemap.xml": "Correcto · 18 páginas", "Mejoras (breadcrumbs, empresa local)": "Sin errores", "Acciones manuales / seguridad": "Ninguna"},
+  "suggestions": ["Ejemplo: ampliar el texto de Daseín 21 sobre destete precoz, que ya recibe impresiones en posición 9–12."]
+}
