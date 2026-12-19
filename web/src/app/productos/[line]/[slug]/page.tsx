@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <div className="flex flex-col gap-4">
               <h1 className="type-h2">{productFullName(p)}</h1>
               <div className="flex flex-wrap gap-2.5">
-                {[...p.tags, p.protein].map((t, i) => (
+                {[...new Set([...p.tags, p.protein])].map((t, i) => (
                   <Tag key={i}>{t}</Tag>
                 ))}
               </div>

@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className="flex flex-col gap-2">
             <p className="type-title">{product.name}</p>
             <div className="flex flex-wrap gap-2.5">
-              {product.tags.map((t) => (
+              {[...new Set(product.tags)].map((t) => (
                 <Tag key={t}>{t}</Tag>
               ))}
             </div>

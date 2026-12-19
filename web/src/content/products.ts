@@ -99,7 +99,7 @@ export const products: Product[] = [
     line: 'bovigrand',
     href: '/productos/bovigrand/bovigrand',
     name: 'Bovigrand',
-    tags: ['Suministro Diario', 'Suministro Diario'],
+    tags: ['Suministro Diario'],
     protein: '12,5% Proteína',
     short: 'Para mantenimiento y/o engorde de bovinos en general.',
     description:
@@ -114,7 +114,7 @@ export const products: Product[] = [
     line: 'bovigrand',
     href: '/productos/bovigrand/bovigrand-embarque',
     name: 'Bovigrand Embarque',
-    tags: ['Autoconsumo', 'Autoconsumo'],
+    tags: ['Autoconsumo'],
     protein: '12,5% Proteína',
     short: 'Para mantenimiento y/o engorde de bovinos en general durante viaje en barco.',
     description:
