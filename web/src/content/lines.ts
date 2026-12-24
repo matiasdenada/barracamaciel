@@ -5,7 +5,7 @@ export type Line = {
   name: string
   description: string
   image: string
-  /** Extra words people search for that aren't in the product texts (search only). */
+  /** Extra search words that are true of EVERY product in the line (search only). */
   searchKeywords: string
 }
 
@@ -16,7 +16,7 @@ export const lines: Line[] = [
     name: 'Daseín',
     description: 'Alimento premium para terneros de carne y de leche.',
     image: '/images/2yPsS7JHdsMTS46C8oe9UOXGm4.webp',
-    searchKeywords: 'tambo guachera'
+    searchKeywords: ''
   },
   {
     slug: 'versaprot',
@@ -37,14 +37,14 @@ export const lines: Line[] = [
     name: 'Henoplus',
     description: 'Para terneros de razas de carne y de leche. Formulado con fibra natural de pasturas.',
     image: '/images/fhzn2sSmJG0tdIZXEX85tahhMg.webp',
-    searchKeywords: 'tambo guachera fardo'
+    searchKeywords: 'fardo'
   },
   {
     slug: 'vitalpro',
     name: 'Vitalpro',
     description: 'Para terneros de razas de carne.',
     image: '/images/Kr9nwRDRdsjUAC4dp43Pp8dJX8U.webp',
-    searchKeywords: 'recria'
+    searchKeywords: ''
   }
 ]
 

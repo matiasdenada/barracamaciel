@@ -6,6 +6,11 @@ export type SearchEntry = {
   description: string
   keywords: string
   p: string[]
+  /** The two halves of the description, so the matching one can go first. */
+  short?: string
+  meta?: string
+  /** Product description, quoted in the results when it is the only place the query appears. */
+  body?: string
   image?: string | null
   fallbackImage?: string
 }
@@ -41,7 +46,7 @@ function lev(a: string, b: string) {
 
 // Same ranking as the live site: every query word must match a field
 // (exact > prefix > stem > typo), weighted by field, with a bonus when the title contains the query.
-function score(e: SearchEntry, query: string) {
+function score(e: SearchEntry, query: string, typos: boolean) {
   const q = tokens(query).filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w)))
   if (!q.length) return 0
   const fields: [string[], number][] = [
@@ -60,6 +65,7 @@ function score(e: SearchEntry, query: string) {
         else if (x.startsWith(w) && (w.length >= 2 || /\d/.test(w))) m = 0.75
         else if (w.length >= 5 && x.length >= 4 && w.startsWith(x) && w.length - x.length <= 2) m = 0.6
         else if (
+          typos &&
           w.length >= 5 &&
           /^[a-z]+$/.test(w) &&
           Math.abs(x.length - w.length) <= 2 &&
@@ -81,10 +87,35 @@ function score(e: SearchEntry, query: string) {
 
 export function search(query: string): SearchResult[] {
   if (!query.trim()) return []
-  return searchIndex
-    .map((e) => ({ ...e, score: score(e, query) }))
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'es', { numeric: true }))
+  const run = (typos: boolean) =>
+    searchIndex
+      .map((e) => ({ ...e, score: score(e, query, typos) }))
+      .filter((r) => r.score > 0)
+      .map((r) => ({ ...r, description: visibleText(r, query) }))
+      .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'es', { numeric: true }))
+  // Guess at typos only when nothing really matches, so "terneras" doesn't bring up "terneros".
+  const exact = run(false)
+  return exact.length ? exact : run(true)
+}
+
+// The text shown under a result. If the query is only in the product description, quote that part,
+// so it's always clear why a product came up.
+function visibleText(e: SearchEntry, query: string): string {
+  const matches = (t: string) => highlight(t, query).some((p) => p.match)
+  if (e.short && e.meta && !matches(e.title) && !matches(e.short) && matches(e.meta)) return `${e.meta}. ${e.short}`
+  if (!e.body || matches(e.title) || matches(e.description)) return e.description
+  const sentence = e.body.split(/(?<=\.)\s+/).find(matches)
+  if (!sentence) return e.description
+  const parts = highlight(sentence, query)
+  const before = parts
+    .slice(
+      0,
+      parts.findIndex((p) => p.match)
+    )
+    .map((p) => p.text)
+    .join('')
+  if (before.length <= 40) return sentence
+  return '…' + sentence.slice(before.lastIndexOf(' ', before.length - 25) + 1)
 }
 
 // Splits text into [plain, match] parts: a word is highlighted where it starts with a query word.
