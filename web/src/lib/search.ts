@@ -8,7 +8,6 @@ export type SearchEntry = {
   p: string[]
   image?: string | null
   fallbackImage?: string
-  variant?: string | null
 }
 
 export type SearchResult = SearchEntry & { score: number }

@@ -68,7 +68,8 @@ export function SearchDialog() {
   // Phones: the sheet starts at the top of the visible area (iOS shifts it when the keyboard opens)
   // and always reaches the bottom of the screen, so the keyboard and its accessory bar sit on top of
   // the sheet, never over the page. The results list gets bottom padding equal to whatever the
-  // keyboard covers, so the last results can still be scrolled into view.
+  // keyboard covers, plus 120px: iOS browsers float a toolbar (about 71px in Chrome) above the
+  // keyboard that visualViewport doesn't report, and the last result must clear it.
   const sheetRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const vv = window.visualViewport
@@ -183,7 +184,7 @@ export function SearchDialog() {
         {results.length > 0 && (
           <ul
             ref={listRef}
-            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] pb-[calc(var(--kb,0px)+24px+env(safe-area-inset-bottom))] md:pb-0 md:-mt-px md:flex-initial md:border-t"
+            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-[#eeeeee] pb-[calc(var(--kb,0px)+120px+env(safe-area-inset-bottom))] md:pb-0 md:-mt-px md:flex-initial md:border-t"
           >
             {results.map((r, i) => (
               <li key={r.url}>
@@ -198,7 +199,6 @@ export function SearchDialog() {
                   onMouseDown={(e) => e.preventDefault()}
                   className={cn(
                     'relative flex items-center gap-3.5 px-4 py-4 no-underline md:px-5',
-                    r.variant === 'all' && 'bg-[#f5f5f3]',
                     i === active && 'bg-[#212123]/6'
                   )}
                 >
