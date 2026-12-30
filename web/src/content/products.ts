@@ -13,8 +13,10 @@ export type Product = {
   techSheet: string | null
   /** Short "what it's for" used in the page title (Google shows ~60 characters). */
   titleUse: string
-  /** Bag weight printed on the technical sheet. Left out when the sheet doesn't state one (Bovigrand Embarque). */
+  /** Bag weight printed on the technical sheet. Left out for products sold in bulk. */
   bag?: string
+  /** Sold in bulk (a granel), not in bags. */
+  bulk?: boolean
   /** Salt printed next to the protein on the front of the bag (Vitalpro Autoconsumo). */
   salt?: string
 }
@@ -126,6 +128,7 @@ export const products: Product[] = [
     name: 'Bovigrand Embarque',
     tags: ['Autoconsumo'],
     protein: '12,5% Proteína',
+    bulk: true,
     short: 'Para mantenimiento y/o engorde de bovinos en general durante viaje en barco.',
     description:
       'Ración especial para ser suminstrada como único alimento en condiciones de embarque de bovinos a partir de los 150 kg. Se ofrece a razón del 2.4 % del peso vivo dependiendo de la expectativa de ganancia requerida.',

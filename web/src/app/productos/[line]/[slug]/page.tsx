@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} bag={p.bag} />}
+      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} presentation={p.bulk ? 'A granel.' : p.bag && `Bolsa de ${p.bag}.`} />}
 
       <section id="additional" className="flex justify-center bg-[#fafafa] px-5 py-16 md:px-8 lg:px-0">
         <div className="flex w-full max-w-[1000px] flex-col gap-10">
