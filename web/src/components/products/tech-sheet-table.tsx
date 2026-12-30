@@ -51,7 +51,7 @@ export function TechSheetTable({
 }) {
   return (
     <section id="ficha-tecnica" className="flex scroll-mt-24 flex-col items-center bg-white md:gap-4 md:px-8 md:pb-16 lg:px-16">
-      <div className="flex w-full max-w-[1000px] flex-col gap-8 border-ink/8 bg-cream px-5 py-10 max-md:border-b md:rounded-2xl md:p-8">
+      <div className="flex w-full max-w-[1000px] flex-col gap-8 border-ink/15 bg-cream px-5 py-10 max-md:border-b md:rounded-2xl md:p-8">
         <div className="flex flex-col gap-3">
           <h2 className="type-h3 md:max-lg:text-[24px] md:max-lg:leading-[33.6px]">Ficha técnica</h2>
           <p className="font-sans-lf text-[14px] leading-[21px] text-black/70 md:text-[15px] md:leading-[22.5px]">
