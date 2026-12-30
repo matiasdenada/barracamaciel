@@ -138,7 +138,7 @@ export const products: Product[] = [
   },
   {
     slug: 'henoplus-14',
-    titleUse: 'Ración con fibra para recría y engorde',
+    titleUse: 'Ración con fibra para destete',
     line: 'henoplus',
     href: '/productos/henoplus/henoplus-14',
     name: 'Henoplus 14',
@@ -186,7 +186,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-14-autoconsumo',
-    titleUse: 'Ración de recría 14% para terneros',
+    titleUse: 'Ración para recría de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-14-autoconsumo',
     name: 'Vitalpro 14',
@@ -203,7 +203,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vitalpro-14-suministro-diaro',
-    titleUse: 'Ración de recría 14% para terneros',
+    titleUse: 'Ración para recría de terneros',
     line: 'vitalpro',
     href: '/productos/vitalpro/vitalpro-14-suministro-diaro',
     name: 'Vitalpro 14',
