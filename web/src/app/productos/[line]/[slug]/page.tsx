@@ -69,7 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               </p>
             </div>
             <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
-              <h2 className="font-heading text-[22px] leading-[30.8px]">¿Te interesa saber mas sobre este producto?</h2>
+              <h2 className="font-heading text-[22px] leading-[30.8px]">Para saber más y comprar:</h2>
               <Button asChild size="sm">
                 <a href={site.whatsapp} target="_blank" rel="noopener">
                   <IconWhatsapp className="size-4" />
