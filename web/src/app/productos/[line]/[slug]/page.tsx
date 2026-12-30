@@ -76,29 +76,31 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             </div>
             <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
               <h2 className="font-heading text-[22px] leading-[30.8px]">Para saber más y comprar:</h2>
-              <Button asChild size="sm">
-                <a href={site.whatsapp} target="_blank" rel="noopener">
-                  <IconWhatsapp className="size-4" />
-                  <span>Obtener Asesoriamento</span>
-                </a>
-              </Button>
-              {techSheets[p.slug] ? (
-                <Button asChild variant="outline" size="sm">
-                  <ScrollToLink target="ficha-tecnica">
-                    <span>Ver Ficha Técnica</span>
-                    <ArrowDown className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
-                  </ScrollToLink>
+              <div className="flex flex-col items-start gap-2.5 md:flex-row">
+                <Button asChild size="sm">
+                  <a href={site.whatsapp} target="_blank" rel="noopener">
+                    <IconWhatsapp className="size-4" />
+                    <span>Obtener Asesoriamento</span>
+                  </a>
                 </Button>
-              ) : (
-                p.techSheet && (
+                {techSheets[p.slug] ? (
                   <Button asChild variant="outline" size="sm">
-                    <a href={p.techSheet} target="_blank" rel="noopener">
+                    <ScrollToLink target="ficha-tecnica">
                       <span>Ver Ficha Técnica</span>
-                      <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
-                    </a>
+                      <ArrowDown className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+                    </ScrollToLink>
                   </Button>
-                )
-              )}
+                ) : (
+                  p.techSheet && (
+                    <Button asChild variant="outline" size="sm">
+                      <a href={p.techSheet} target="_blank" rel="noopener">
+                        <span>Ver Ficha Técnica</span>
+                        <ArrowUpRight className={`size-4 ${LUCIDE_STROKE_SM_CLASS}`} />
+                      </a>
+                    </Button>
+                  )
+                )}
+              </div>
             </div>
           </div>
           <div className="w-full lg:w-[468px]">
