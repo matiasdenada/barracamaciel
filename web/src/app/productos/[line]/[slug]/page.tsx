@@ -11,6 +11,7 @@ import { TechSheetTable } from '@/components/products/tech-sheet-table'
 import { Breadcrumbs } from '@/components/site/breadcrumbs'
 import { LinesGrid } from '@/components/site/lines-grid'
 import { JsonLd } from '@/components/site/json-ld'
+import { lineHref, lines } from '@/content/lines'
 import { productFullName, products } from '@/content/products'
 import { breadcrumbJsonLd, pageMetadata, productDescription, productTitle } from '@/lib/seo'
 import { site } from '@/content/site'
@@ -42,9 +43,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const p = find(await params)
   if (!p) notFound()
 
+  const line = lines.find((l) => l.slug === p.line)!
+  // Follows the site's structure: home, catalog, product line, product.
   const trail = [
     { name: 'Inicio', path: '/' },
     { name: 'Productos', path: '/productos' },
+    { name: line.name, path: lineHref(line.slug) },
     { name: productFullName(p), path: p.href }
   ]
 

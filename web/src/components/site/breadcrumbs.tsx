@@ -9,15 +9,17 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   return (
     <nav aria-label="Ruta de navegación">
       <ol className="flex flex-wrap items-center gap-x-2 text-[14px] leading-[21px]">
-        {items.map((it, i) =>
-          i < items.length - 1 ? (
+        {items.map((it, i) => {
+          // On mobile the logo already leads home; dropping it keeps the trail on one line.
+          const hide = i === 0 ? 'max-md:hidden' : undefined
+          return i < items.length - 1 ? (
             <Fragment key={it.path}>
-              <li>
+              <li className={hide}>
                 <Link href={it.path} className="block py-1 font-sans-lf text-black/60 transition-colors hover:text-ink">
                   {it.name}
                 </Link>
               </li>
-              <li aria-hidden="true">
+              <li aria-hidden="true" className={hide}>
                 <ChevronRight className={`size-4 text-black/40 ${LUCIDE_STROKE_SM_CLASS}`} />
               </li>
             </Fragment>
@@ -26,7 +28,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
               {it.name}
             </li>
           )
-        )}
+        })}
       </ol>
     </nav>
   )
