@@ -1,6 +1,6 @@
 // Data transcribed verbatim from each product's technical sheet (ficha técnica, Drive PDFs).
 // Nothing here is invented: if a sheet doesn't list a field, it is left out.
-// Left out on purpose, at the owner's request: técnico responsable.
+// Left out on purpose, at the owner's request: técnico responsable and every expiry date.
 
 export type TechSheet = {
   type: string
@@ -147,31 +147,11 @@ const vitalpro = (o: {
   other: [...MYCO, monensina(o.monensina)]
 })
 
-/** "Vencimiento Registro" of each product, as printed on its sheet. Update when a registration is renewed. */
-export const registrationExpiry: Record<string, string> = {
-  'dasein-16': '16/11/2026',
-  'dasein-18': '16/11/2026',
-  'dasein-21': '16/11/2026',
-  versaprot: '20/06/2028',
-  'versaprot-terneros': '26/12/2029',
-  bovigrand: '09/01/2030',
-  'bovigrand-embarque': '16/01/2030',
-  'henoplus-14': '27/01/2030',
-  'henoplus-16': '17/01/2030',
-  'henoplus-18': '20/01/2030',
-  'vitalpro-14-autoconsumo': '20/01/2030',
-  'vitalpro-14-suministro-diaro': '20/01/2030',
-  'vitalpro-16-autoconsumo': '20/01/2030',
-  'vitalpro-16-suministro-diario': '20/01/2030',
-  'vitalpro-18-autoconsumo': '20/01/2030',
-  'vitalpro-18-suministro-diario': '20/01/2030'
-}
-
-/** Registration of each premix (núcleo), as printed on the sheets. Update when renewed. */
-export const premixRegistration: Record<string, { number: string; expiry: string }> = {
-  [STARTER]: { number: '184440', expiry: '18/08/2026' },
-  [ENGORDE]: { number: '184381', expiry: '26/07/2026' },
-  [EMBARQUE]: { number: '184532', expiry: '05/10/2026' }
+/** Registration number of each premix (núcleo), as printed on the sheets. */
+export const premixRegistration: Record<string, string> = {
+  [STARTER]: '184440',
+  [ENGORDE]: '184381',
+  [EMBARQUE]: '184532'
 }
 
 /** "Elaborado por" block of the sheets. */
