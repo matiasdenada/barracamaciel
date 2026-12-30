@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <div className="flex flex-col gap-4">
               <h1 className="type-h2">{productFullName(p)}</h1>
               <div className="flex flex-wrap gap-2.5">
-                {[...new Set([...p.tags, p.protein])].map((t, i) => (
+                {[...new Set([...p.tags, p.protein, ...(p.bag ? [`Bolsa de ${p.bag}`] : [])])].map((t, i) => (
                   <Tag key={i}>{t}</Tag>
                 ))}
               </div>
@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} />}
+      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} bag={p.bag} />}
 
       <section id="additional" className="flex justify-center bg-[#fafafa] px-5 py-16 md:px-8 lg:px-0">
         <div className="flex w-full max-w-[1000px] flex-col gap-10">

@@ -13,6 +13,8 @@ export type Product = {
   techSheet: string | null
   /** Short "what it's for" used in the page title (Google shows ~60 characters). */
   titleUse: string
+  /** Bag weight printed on the technical sheet. Left out when the sheet doesn't state one (Bovigrand Embarque). */
+  bag?: string
 }
 
 export type LineSlug = 'dasein' | 'versaprot' | 'bovigrand' | 'henoplus' | 'vitalpro'
@@ -26,6 +28,7 @@ export const products: Product[] = [
     name: 'Daseín 16',
     tags: ['Suministro Diario'],
     protein: '16% Proteína',
+    bag: '25 kg',
     short: 'Para recría de terneras de leche y destete de terneros de carne.',
     description:
       'Este alimento premium ayuda a que los terneros alcancen rápidamente el consumo diario óptimo debido a su alta palatabilidad. La calidad de los ingredientes aporta un óptimo desarrollo a los animales. Recomendado para terneros de carne y de leche a partir de 120 kg de peso vivo.',
@@ -41,6 +44,7 @@ export const products: Product[] = [
     name: 'Daseín 18',
     tags: ['Suministro Diario'],
     protein: '18% Proteína',
+    bag: '25 kg',
     short: 'Para cría de terneras de leche y destete de terneros de carne.',
     description:
       'Este alimento premium ayuda a que los terneros alcancen rápidamente el consumo diario óptimo debido a su alta palatabilidad. La calidad de los ingredientes aporta un óptimo desarrollo a los animales. Recomendado para terneros de carne y de leche a partir de 90 kg de peso vivo.',
@@ -56,6 +60,7 @@ export const products: Product[] = [
     name: 'Daseín 21',
     tags: ['Suministro Diario'],
     protein: '21% Proteína',
+    bag: '25 kg',
     short: 'Para iniciación de terneras de leche y destete precoz de terneros de carne.',
     description:
       'Este alimento premium ayuda a que los terneros alcancen rápidamente el consumo diario óptimo debido a su alta palatabilidad. La calidad de los ingredientes aporta un óptimo desarrollo a los animales. Recomendado para terneros de carne a partir de 65 kg de peso vivo y terneros de leche a partir del inicio de la suplementación.',
@@ -71,6 +76,7 @@ export const products: Product[] = [
     name: 'Versaprot',
     tags: ['Suministro Diario'],
     protein: '40% Proteína',
+    bag: '25 kg',
     short: 'Para ganado adulto y recría de terneros de carne.',
     description:
       'Este concentrado proteico está especialmente formulado para ser complementado con granos y fibra en el diseño de dietas de recría. Aporta macro y microminerales, proteína y vitaminas A, D y E. Recomendado a partir de los 150 kg de peso vivo.',
@@ -86,6 +92,7 @@ export const products: Product[] = [
     name: 'Versaprot Terneros',
     tags: ['Autoconsumo'],
     protein: '35% Proteína',
+    bag: '25 kg',
     short: 'Para ganado adulto y terneros en etapa de iniciación.',
     description:
       'Este concentrado proteico está especialmente formulado para complementar pasturas de mala calidad, pudiéndose suministrar a terneros desde el destete precoz en adelante. Ofrece una excelente calidad de proteína y asegura una buena performance.',
@@ -101,6 +108,7 @@ export const products: Product[] = [
     name: 'Bovigrand',
     tags: ['Suministro Diario'],
     protein: '12,5% Proteína',
+    bag: '25 kg',
     short: 'Para mantenimiento y/o engorde de bovinos en general.',
     description:
       'Este alimento complementario aporta una combinación de energía, proteína y minerales esenciales para la alimentación del ganado adulto. Su fórmula está pensada para potenciar el mantenimiento y/o engorde, adaptándose a diferentes tipos de pasturas y condiciones de alimentación.',
@@ -131,6 +139,7 @@ export const products: Product[] = [
     name: 'Henoplus 14',
     tags: ['Suministro Diario', 'Autoconsumo'],
     protein: '14% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
       'Este alimento completo aporta una gran cantidad de fibra natural obtenida de la molienda de fardos. Puede ser empleado en comederos de autoconsumo tanto en suplementación de pasturas como suministro ad libitum en corrales una vez realizado el acostumbramiento. También puede suministrarse en comederos lineales con cantidades prescritas.',
@@ -146,6 +155,7 @@ export const products: Product[] = [
     name: 'Henoplus 16',
     tags: ['Suministro Diario', 'Autoconsumo'],
     protein: '16% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne y recría de terneras de leche.',
     description:
       'Este alimento completo aporta una gran cantidad de fibra natural obtenida de la molienda de fardos. Puede ser empleado en comederos de autoconsumo tanto en suplementación de pasturas como suministro ad libitum en corrales una vez realizado el acostumbramiento. También puede suministrarse en comederos lineales con cantidades prescritas.',
@@ -161,6 +171,7 @@ export const products: Product[] = [
     name: 'Henoplus 18',
     tags: ['Suministro Diario', 'Autoconsumo'],
     protein: '18% Proteína',
+    bag: '25 kg',
     short: 'Para destete precoz de terneros de carne y cría de terneras de leche.',
     description:
       'Este alimento completo aporta una gran cantidad de fibra natural obtenida de la molienda de fardos. Puede ser empleado en comederos de autoconsumo tanto en suplementación de pasturas como suministro ad libitum en corrales una vez realizado el acostumbramiento. También puede suministrarse en comederos lineales con cantidades prescritas',
@@ -176,6 +187,7 @@ export const products: Product[] = [
     name: 'Vitalpro 14',
     tags: ['Autoconsumo'],
     protein: '14% Proteína',
+    bag: '25 kg',
     short: 'Para recría de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo. Consumo restringido por sal.',
@@ -191,6 +203,7 @@ export const products: Product[] = [
     name: 'Vitalpro 14',
     tags: ['Suministro Diario'],
     protein: '14% Proteína',
+    bag: '25 kg',
     short: 'Para recría de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo.',
@@ -206,6 +219,7 @@ export const products: Product[] = [
     name: 'Vitalpro 16',
     tags: ['Autoconsumo'],
     protein: '16% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso a partir de los 120 Kg de peso vivo. Consumo restringido por sal.',
@@ -221,6 +235,7 @@ export const products: Product[] = [
     name: 'Vitalpro 16',
     tags: ['Suministro Diario'],
     protein: '16% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso a partir de los 120 Kg de peso vivo.',
@@ -236,6 +251,7 @@ export const products: Product[] = [
     name: 'Vitalpro 18',
     tags: ['Autoconsumo'],
     protein: '18% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso a partir de los 90 Kg de peso vivo. Consumo restringido por sal.',
@@ -251,6 +267,7 @@ export const products: Product[] = [
     name: 'Vitalpro 18',
     tags: ['Suministro Diario'],
     protein: '18% Proteína',
+    bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
       'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso a partir de los 90 Kg de peso vivo.',

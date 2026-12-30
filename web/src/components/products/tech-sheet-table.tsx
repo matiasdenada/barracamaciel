@@ -6,9 +6,10 @@ import type { TechSheet } from '@/content/tech-sheets'
 type Row = [string, string]
 type Group = { title: string; note?: string; rows: Row[]; numeric?: boolean }
 
-function groupsFor(s: TechSheet): Group[] {
+function groupsFor(s: TechSheet, bag?: string): Group[] {
   const general: Row[] = [
     ['Tipo de producto', s.type],
+    ...(bag ? ([['Presentación', `Bolsa de ${bag}.`]] as Row[]) : []),
     ['Especie de destino', s.species],
     ['Modo de uso', s.use],
     ...(s.dose ? ([['Dosis diaria', s.dose]] as Row[]) : []),
@@ -35,7 +36,15 @@ function groupsFor(s: TechSheet): Group[] {
   ]
 }
 
-export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; techSheetUrl: string | null }) {
+export function TechSheetTable({
+  sheet,
+  techSheetUrl,
+  bag
+}: {
+  sheet: TechSheet
+  techSheetUrl: string | null
+  bag?: string
+}) {
   return (
     <section id="ficha-tecnica" className="flex scroll-mt-24 justify-center bg-white md:px-8 md:pb-16 lg:px-16">
       <div className="flex w-full max-w-[1000px] flex-col gap-8 border-ink/8 bg-cream px-5 py-10 max-md:border-b md:rounded-2xl md:p-8">
@@ -77,7 +86,7 @@ export function TechSheetTable({ sheet, techSheetUrl }: { sheet: TechSheet; tech
 
         <CollapsibleFade id="ficha-tecnica-tabla">
           <table className="w-full border-collapse text-left font-sans-lf text-[14px] leading-[21px] md:text-[15px] md:leading-[22.5px]">
-            {groupsFor(sheet).map((g) => (
+            {groupsFor(sheet, bag).map((g) => (
               <tbody key={g.title} className="border-t border-ink/15 first:border-t-0">
                 <tr>
                   <th

@@ -54,13 +54,13 @@ const DESC_MAX = 155
 export function productTitle(p: Product) {
   // "Suministro Diario" is shortened in titles only, to stay within what Google shows.
   const name = productFullName(p).replace('Suministro Diario', 'Sum. Diario')
-  return `${name}: ${p.titleUse} | ${site.name}`
+  return `${name}: ${p.titleUse}${p.bag ? ` (${p.bag})` : ''} | ${site.name}`
 }
 
-/** "Name: what it's for. Protein, delivery." then whole sentences of the product text while they fit. */
+/** "Name: what it's for. Protein, delivery. Bag." then whole sentences of the product text while they fit. */
 export function productDescription(p: Product) {
   const tags = [...new Set(p.tags)].join(' y ')
-  const base = `${productFullName(p)}: ${p.short.trim()} ${p.protein}, ${tags}.`
+  const base = `${productFullName(p)}: ${p.short.trim()} ${p.protein}, ${tags}.${p.bag ? ` Bolsa de ${p.bag}.` : ''}`
   const sentences = p.description
     .replace(/\s+/g, ' ')
     .trim()
