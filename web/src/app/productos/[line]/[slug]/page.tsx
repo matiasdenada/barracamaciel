@@ -62,11 +62,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                   <Tag key={i}>{t}</Tag>
                 ))}
               </div>
-              <p className="font-sans text-[18px] leading-[27px] text-black">
-                {p.short.trim()}
+              <p className="font-sans text-[18px] leading-[27px] text-black">{p.short}</p>
+              <p className="font-sans-lf text-[14px] leading-[21px] text-black">
+                {p.description.trim().replace(/\.?$/, '.')}
                 {p.bag && ` Presentación de ${p.bag.replace(' ', '\u00a0')}.`}
               </p>
-              <p className="font-sans-lf text-[14px] leading-[21px] text-black">{p.description}</p>
             </div>
             <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
               <h2 className="font-heading text-[22px] leading-[30.8px]">¿Te interesa saber mas sobre este producto?</h2>
