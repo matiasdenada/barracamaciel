@@ -33,7 +33,7 @@ function CertificateText({ titleClassName = '', bodyClassName = '' }: { titleCla
       <p className={`type-body ${bodyClassName}`}>
         Certificado de Habilitación e Implementación de Buenas Prácticas de Fabricación en Planta Elaboradora de
         Alimentos para Animales.{' '}
-        <a href={site.certificateUrl} target="_blank" rel="noopener" className="text-[#3f3f3f] underline hover:text-[#595959]">
+        <a href={site.certificateUrl} target="_blank" rel="noopener" className="whitespace-nowrap text-[#3f3f3f] underline hover:text-[#595959]">
           Ver Certificado
         </a>
       </p>
