@@ -147,7 +147,7 @@ export const products: Product[] = [
     bag: '25 kg',
     short: 'Para destete, recría y engorde de terneros de carne.',
     description:
-      'Este alimento completo aporta una gran cantidad de fibra natural obtenida de la molienda de fardos. Puede ser empleado en comederos de autoconsumo tanto en suplementación de pasturas como suministro ad libitum en corrales una vez realizado el acostumbramiento. También puede suministrarse en comederos lineales con cantidades prescritas. Muy usado en dietas a corral para el engorde y la terminación de terneros. Ración de recría 14 con fibra, con 14% de proteína.',
+      'Este alimento completo aporta una gran cantidad de fibra natural obtenida de la molienda de fardos. Puede ser empleado en comederos de autoconsumo tanto en suplementación de pasturas como suministro ad libitum en corrales una vez realizado el acostumbramiento. También puede suministrarse en comederos lineales con cantidades prescritas. Muy usado en dietas a corral para el engorde y la terminación de terneros.',
     images: ['HdVg9NoKZARmVZtHKWXRJ4pGBTY.webp', 'WFC5t9cN5cGDukRCsfOMN3Td7W0.webp'],
     cardImage: 'HdVg9NoKZARmVZtHKWXRJ4pGBTY.webp',
     techSheet: 'https://drive.google.com/file/d/19_uHNDkSPi_f7WjGYVYn66e8xOxmo1z4/view?usp=drive_link'
@@ -196,7 +196,7 @@ export const products: Product[] = [
     bag: '25 kg',
     short: 'Para recría de terneros de carne.',
     description:
-      'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo. Consumo restringido por sal. Ración de recría 14, con 14% de proteína.',
+      'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo. Consumo restringido por sal.',
     images: ['JtjJnvZPHXfMGGq1mtEjxa6Dnqs.webp', 'DZDQZPY8ZZlVLMyTBFqsIS5LEA.webp'],
     cardImage: 'JtjJnvZPHXfMGGq1mtEjxa6Dnqs.webp',
     techSheet: 'https://drive.google.com/file/d/1rExkERuQ-5cICcCjq92uQuViOw-SSmAN/view?usp=drive_link'
@@ -212,7 +212,7 @@ export const products: Product[] = [
     bag: '25 kg',
     short: 'Para recría de terneros de carne.',
     description:
-      'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo. Ración de recría 14, con 14% de proteína.',
+      'Este alimento asegura un desarrollo armónico y saludable del ternero, siendo un suplemento ideal para pasturas de buena calidad. Diseñado para su uso en la recría a partir de los 150 kg de peso vivo.',
     images: ['cZbV79IIARvuOT9c6bgRPqgc6rE.webp', '8N3DYSo4QsTi21FD8hlYvgb9HY.webp'],
     cardImage: 'cZbV79IIARvuOT9c6bgRPqgc6rE.webp',
     techSheet: 'https://drive.google.com/file/d/1nUsw-EiOKp7NgzsaWMrc713X-xVJE6ut/view?usp=drive_link'
