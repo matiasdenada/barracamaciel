@@ -138,7 +138,7 @@ export const products: Product[] = [
   },
   {
     slug: 'henoplus-14',
-    titleUse: 'Ración con fibra para destete',
+    titleUse: 'Ración con fibra para destete, recría y engorde',
     line: 'henoplus',
     href: '/productos/henoplus/henoplus-14',
     name: 'Henoplus 14',
