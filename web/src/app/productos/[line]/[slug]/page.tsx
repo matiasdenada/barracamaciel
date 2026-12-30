@@ -8,6 +8,7 @@ import { Gallery } from '@/components/products/gallery'
 import { Tag } from '@/components/products/product-card'
 import { ScrollToLink } from '@/components/products/scroll-to-link'
 import { TechSheetTable } from '@/components/products/tech-sheet-table'
+import { Breadcrumbs } from '@/components/site/breadcrumbs'
 import { LinesGrid } from '@/components/site/lines-grid'
 import { JsonLd } from '@/components/site/json-ld'
 import { productFullName, products } from '@/content/products'
@@ -41,18 +42,19 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const p = find(await params)
   if (!p) notFound()
 
+  const trail = [
+    { name: 'Inicio', path: '/' },
+    { name: 'Productos', path: '/productos' },
+    { name: productFullName(p), path: p.href }
+  ]
+
   return (
     <>
-      <JsonLd
-        data={[
-          breadcrumbJsonLd([
-            { name: 'Inicio', path: '/' },
-            { name: 'Productos', path: '/productos' },
-            { name: productFullName(p), path: p.href }
-          ])
-        ]}
-      />
-      <section className="flex justify-center bg-white px-5 pt-4 pb-16 md:px-8 md:pt-8 md:pb-16 lg:px-16 lg:pt-12">
+      <JsonLd data={[breadcrumbJsonLd(trail)]} />
+      <section className="flex flex-col items-center gap-4 bg-white px-5 pt-2 pb-16 md:gap-6 md:px-8 md:pt-4 md:pb-16 lg:px-16 lg:pt-6">
+        <div className="w-full max-w-[1000px]">
+          <Breadcrumbs items={trail} />
+        </div>
         <div className="flex w-full max-w-[1000px] flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
           <div className="order-last flex flex-col gap-6 md:order-none lg:w-[468px]">
             <div className="flex flex-col gap-4">
