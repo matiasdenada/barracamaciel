@@ -1,6 +1,6 @@
 // Data transcribed verbatim from each product's technical sheet (ficha técnica, Drive PDFs).
 // Nothing here is invented: if a sheet doesn't list a field, it is left out.
-// Internal fields (técnico responsable, vencimientos) are intentionally not shown.
+// Left out on purpose, at the owner's request: técnico responsable.
 
 export type TechSheet = {
   type: string
@@ -28,6 +28,7 @@ const SHELF = '60 días.'
 const CACO3_SALT = 'Carbonato de calcio, sal (NaCl).'
 const STARTER = 'Vit/Min/AA Nutex Bovinos Starter 2.5.'
 const ENGORDE = 'Vit/Min/AA Nutex Engorde.'
+const EMBARQUE = 'Vit/Min/AA Nutex Embarque.'
 
 const BASE_ING =
   'Maíz, sorgo, trigo, cebada, arroz, soja, cáscara de soja, afrechillo de trigo, afrechillo de arroz, melaza, harina de girasol, harina de canola, harina de soja, brotes de malta, subproducto de malta, pellet de algodón'
@@ -146,6 +147,40 @@ const vitalpro = (o: {
   other: [...MYCO, monensina(o.monensina)]
 })
 
+/** "Vencimiento Registro" of each product, as printed on its sheet. Update when a registration is renewed. */
+export const registrationExpiry: Record<string, string> = {
+  'dasein-16': '16/11/2026',
+  'dasein-18': '16/11/2026',
+  'dasein-21': '16/11/2026',
+  versaprot: '20/06/2028',
+  'versaprot-terneros': '26/12/2029',
+  bovigrand: '09/01/2030',
+  'bovigrand-embarque': '16/01/2030',
+  'henoplus-14': '27/01/2030',
+  'henoplus-16': '17/01/2030',
+  'henoplus-18': '20/01/2030',
+  'vitalpro-14-autoconsumo': '20/01/2030',
+  'vitalpro-14-suministro-diaro': '20/01/2030',
+  'vitalpro-16-autoconsumo': '20/01/2030',
+  'vitalpro-16-suministro-diario': '20/01/2030',
+  'vitalpro-18-autoconsumo': '20/01/2030',
+  'vitalpro-18-suministro-diario': '20/01/2030'
+}
+
+/** Registration of each premix (núcleo), as printed on the sheets. Update when renewed. */
+export const premixRegistration: Record<string, { number: string; expiry: string }> = {
+  [STARTER]: { number: '184440', expiry: '18/08/2026' },
+  [ENGORDE]: { number: '184381', expiry: '26/07/2026' },
+  [EMBARQUE]: { number: '184532', expiry: '05/10/2026' }
+}
+
+/** "Elaborado por" block of the sheets. */
+export const manufacturer: [string, string][] = [
+  ['Empresa', 'Barraca Maciel S.R.L.'],
+  ['Dirección', 'Camino a la Rural S/N, Florida, Uruguay'],
+  ['Teléfonos', '4352-8643, 4352-2437']
+]
+
 export const techSheets: Record<string, TechSheet> = {
   'dasein-16': dasein({
     dose: '0,5 a 1,2 % del peso vivo en base seca.',
@@ -260,7 +295,7 @@ export const techSheets: Record<string, TechSheet> = {
       ['Máximo de subproductos de molinería', '40%']
     ],
     minerals: 'Premezcla de embarque y/o urea.',
-    premix: 'Vit/Min/AA Nutex Embarque.',
+    premix: EMBARQUE,
     shelfLife: SHELF,
     medicated: true,
     composition: comp({

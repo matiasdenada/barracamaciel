@@ -19,6 +19,7 @@ const byLine = new Map(lines.map((l) => [l.slug, l]))
 export const searchIndex: SearchEntry[] = products.map((p) => {
   const line = byLine.get(p.line)!
   const tags = [...new Set(p.tags)]
+  const salt = p.salt ? ` · ${p.salt}` : ''
   const bag = p.bag ? ` · Bolsa de ${p.bag}` : ''
   // Dairy words only for products that are actually for dairy animals.
   const dairy = /leche/i.test(p.short) ? 'tambo guachera' : ''
@@ -26,12 +27,12 @@ export const searchIndex: SearchEntry[] = products.map((p) => {
     url: p.href,
     title: productFullName(p),
     // What it's for goes first, so the words people search aren't cut off by the 2-line limit.
-    description: `${p.short.trim()} ${p.protein} · ${tags.join(' y ')}${bag}`,
+    description: `${p.short.trim()} ${p.protein}${salt} · ${tags.join(' y ')}${bag}`,
     keywords: [line.name, ...tags, p.protein, line.searchKeywords, dairy].join(' '),
     // Not line.description: it covers the whole line, so it made Henoplus 14 (beef only) match "leche".
     p: [p.description, GENERIC],
     short: p.short.trim(),
-    meta: `${p.protein} · ${tags.join(' y ')}${bag}`,
+    meta: `${p.protein}${salt} · ${tags.join(' y ')}${bag}`,
     body: p.description,
     image: thumb(p.cardImage),
     fallbackImage: `/images/${p.cardImage}`

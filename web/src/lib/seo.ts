@@ -60,7 +60,7 @@ export function productTitle(p: Product) {
 /** "Name: what it's for. Protein, delivery. Bag." then whole sentences of the product text while they fit. */
 export function productDescription(p: Product) {
   const tags = [...new Set(p.tags)].join(' y ')
-  const base = `${productFullName(p)}: ${p.short.trim()} ${p.protein}, ${tags}.${p.bag ? ` Bolsa de ${p.bag}.` : ''}`
+  const base = `${productFullName(p)}: ${p.short.trim()} ${p.protein}${p.salt ? `, ${p.salt}` : ''}, ${tags}.${p.bag ? ` Presentación de ${p.bag}.` : ''}`
   const sentences = p.description
     .replace(/\s+/g, ' ')
     .trim()

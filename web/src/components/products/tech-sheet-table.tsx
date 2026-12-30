@@ -1,12 +1,13 @@
 import { TriangleAlert } from 'lucide-react'
 
 import { CollapsibleFade } from '@/components/products/collapsible-fade'
-import type { TechSheet } from '@/content/tech-sheets'
+import { manufacturer, premixRegistration, registrationExpiry, type TechSheet } from '@/content/tech-sheets'
 
 type Row = [string, string]
 type Group = { title: string; note?: string; rows: Row[]; numeric?: boolean }
 
-function groupsFor(s: TechSheet, bag?: string): Group[] {
+function groupsFor(slug: string, s: TechSheet, bag?: string): Group[] {
+  const premixReg = s.premix ? premixRegistration[s.premix] : undefined
   const general: Row[] = [
     ['Tipo de producto', s.type],
     ...(bag ? ([['Presentación', `Bolsa de ${bag}.`]] as Row[]) : []),
@@ -15,13 +16,20 @@ function groupsFor(s: TechSheet, bag?: string): Group[] {
     ...(s.dose ? ([['Dosis diaria', s.dose]] as Row[]) : []),
     ['Finalidad productiva', s.purpose],
     ['Número de registro', s.registration],
+    ['Vencimiento del registro', registrationExpiry[slug]],
     ['Procesos', s.processes]
   ]
   const formula: Row[] = [
     ['Ingredientes probables', s.ingredients],
     ...(s.groups ?? []).map(([k, v]): Row => [k, v]),
     ...(s.minerals ? ([['Minerales y otros agregados', s.minerals]] as Row[]) : []),
-    ...(s.premix ? ([['Núcleo', s.premix]] as Row[]) : [])
+    ...(s.premix ? ([['Núcleo', s.premix]] as Row[]) : []),
+    ...(premixReg
+      ? ([
+          ['Número de registro del núcleo', premixReg.number],
+          ['Vencimiento del núcleo', premixReg.expiry]
+        ] as Row[])
+      : [])
   ]
   const storage: Row[] = [
     ...(s.storage ? ([['Condiciones de conservación', s.storage]] as Row[]) : []),
@@ -32,15 +40,18 @@ function groupsFor(s: TechSheet, bag?: string): Group[] {
     { title: 'Formulación', rows: formula },
     { title: 'Composición química cuantitativa', note: 'Expresado en base seca', rows: s.composition, numeric: true },
     { title: 'Otros', rows: s.other, numeric: true },
-    { title: 'Conservación', rows: storage }
+    { title: 'Conservación', rows: storage },
+    { title: 'Elaborado por', rows: manufacturer }
   ]
 }
 
 export function TechSheetTable({
+  slug,
   sheet,
   techSheetUrl,
   bag
 }: {
+  slug: string
   sheet: TechSheet
   techSheetUrl: string | null
   bag?: string
@@ -86,7 +97,7 @@ export function TechSheetTable({
 
         <CollapsibleFade id="ficha-tecnica-tabla">
           <table className="w-full border-collapse text-left font-sans-lf text-[14px] leading-[21px] md:text-[15px] md:leading-[22.5px]">
-            {groupsFor(sheet, bag).map((g) => (
+            {groupsFor(slug, sheet, bag).map((g) => (
               <tbody key={g.title} className="border-t border-ink/15 first:border-t-0">
                 <tr>
                   <th

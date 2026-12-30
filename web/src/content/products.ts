@@ -15,6 +15,8 @@ export type Product = {
   titleUse: string
   /** Bag weight printed on the technical sheet. Left out when the sheet doesn't state one (Bovigrand Embarque). */
   bag?: string
+  /** Salt printed next to the protein on the front of the bag (Vitalpro Autoconsumo). */
+  salt?: string
 }
 
 export type LineSlug = 'dasein' | 'versaprot' | 'bovigrand' | 'henoplus' | 'vitalpro'
@@ -79,7 +81,7 @@ export const products: Product[] = [
     bag: '25 kg',
     short: 'Para ganado adulto y recría de terneros de carne.',
     description:
-      'Este concentrado proteico está especialmente formulado para ser complementado con granos y fibra en el diseño de dietas de recría. Aporta macro y microminerales, proteína y vitaminas A, D y E. Recomendado a partir de los 150 kg de peso vivo.',
+      'Este concentrado proteico está especialmente formulado para ser complementado con granos y fibra en el diseño de dietas de recría y engorde. Aporta macro y microminerales, proteína y vitaminas A, D y E. Recomendado a partir de los 150 kg de peso vivo.',
     images: ['zHe0KetzsBHNBl5HPmuS3ZixkIU.webp', '9tF6Mk1pYAFnB8Y5msI2sZU1jlQ.webp'],
     cardImage: 'zHe0KetzsBHNBl5HPmuS3ZixkIU.webp',
     techSheet: 'https://drive.google.com/file/d/1OKnYyDzYPFKsC7txOUsZMA8E_ottvUZY/view?usp=drive_link'
@@ -187,6 +189,7 @@ export const products: Product[] = [
     name: 'Vitalpro 14',
     tags: ['Autoconsumo'],
     protein: '14% Proteína',
+    salt: '10% Sal',
     bag: '25 kg',
     short: 'Para recría de terneros de carne.',
     description:
@@ -219,6 +222,7 @@ export const products: Product[] = [
     name: 'Vitalpro 16',
     tags: ['Autoconsumo'],
     protein: '16% Proteína',
+    salt: '10% Sal',
     bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:
@@ -251,6 +255,7 @@ export const products: Product[] = [
     name: 'Vitalpro 18',
     tags: ['Autoconsumo'],
     protein: '18% Proteína',
+    salt: '10% Sal',
     bag: '25 kg',
     short: 'Para destete de terneros de carne.',
     description:

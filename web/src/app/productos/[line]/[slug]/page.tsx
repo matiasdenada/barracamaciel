@@ -58,11 +58,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <div className="flex flex-col gap-4">
               <h1 className="type-h2">{productFullName(p)}</h1>
               <div className="flex flex-wrap gap-2.5">
-                {[...new Set([...p.tags, p.protein, ...(p.bag ? [`Bolsa de ${p.bag}`] : [])])].map((t, i) => (
+                {[...new Set([...p.tags, p.protein, ...(p.salt ? [p.salt] : [])])].map((t, i) => (
                   <Tag key={i}>{t}</Tag>
                 ))}
               </div>
-              <p className="font-sans text-[18px] leading-[27px] text-black">{p.short}</p>
+              <p className="font-sans text-[18px] leading-[27px] text-black">
+                {p.short.trim()}
+                {p.bag && ` Presentación de ${p.bag.replace(' ', '\u00a0')}.`}
+              </p>
               <p className="font-sans-lf text-[14px] leading-[21px] text-black">{p.description}</p>
             </div>
             <div className="flex flex-col items-start gap-2.5 md:w-[438px]">
@@ -98,7 +101,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      {techSheets[p.slug] && <TechSheetTable sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} bag={p.bag} />}
+      {techSheets[p.slug] && <TechSheetTable slug={p.slug} sheet={techSheets[p.slug]} techSheetUrl={p.techSheet} bag={p.bag} />}
 
       <section id="additional" className="flex justify-center bg-[#fafafa] px-5 py-16 md:px-8 lg:px-0">
         <div className="flex w-full max-w-[1000px] flex-col gap-10">
