@@ -21,7 +21,7 @@ export function CertificateCard() {
     <div className="flex w-full max-w-[1000px] flex-col items-center gap-8 border-ink/15 bg-cream px-5 py-10 max-md:border-b md:flex-row md:rounded-2xl md:p-8 lg:gap-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={SEAL} alt="Sello de certificación MGAP" className="size-[124px] shrink-0 object-cover lg:size-[104px]" loading="lazy" />
-      <CertificateText titleClassName="font-sans-lf" bodyClassName="text-black/60 max-md:text-[14px] max-md:leading-[21px]" />
+      <CertificateText titleClassName="md:font-sans-lf" bodyClassName="text-black/60" />
     </div>
   )
 }
