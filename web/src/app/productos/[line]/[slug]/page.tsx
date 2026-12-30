@@ -55,13 +55,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd(trail)]} />
-      <section className="flex flex-col items-center gap-4 bg-white px-5 pt-2 pb-16 md:gap-6 md:px-8 md:pt-4 md:pb-16 lg:px-16 lg:pt-6">
-        <div className="w-full max-w-[1000px]">
-          <Breadcrumbs items={trail} />
-        </div>
+      <section className="flex flex-col items-center gap-4 bg-white px-5 pt-2 pb-16 md:px-8 md:pt-8 md:pb-16 lg:px-16 lg:pt-12">
+        {/* Mobile: above the gallery, which comes first. From md up: with the title. */}
+        <Breadcrumbs items={trail} className="w-full md:hidden" />
         <div className="flex w-full max-w-[1000px] flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
           <div className="order-last flex flex-col gap-6 md:order-none lg:w-[468px]">
             <div className="flex flex-col gap-4">
+              <Breadcrumbs items={trail} className="max-md:hidden" />
               <h1 className="type-h2">{productFullName(p)}</h1>
               <div className="flex flex-wrap gap-2.5">
                 {[...new Set([...p.tags, p.protein, ...(p.salt ? [p.salt] : [])])].map((t, i) => (

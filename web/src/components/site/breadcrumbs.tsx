@@ -24,7 +24,7 @@ const LONG = 36
 
 /** Trail for a page; the last item is the current one. Pass the same items to breadcrumbJsonLd.
  *  Where it doesn't fit on one line, the middle levels collapse into a "…" menu. */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
   const first = items[0]
   const middle = items.slice(1, -1)
   const current = items[items.length - 1]
@@ -33,7 +33,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const whenTight = long ? 'min-[480px]:hidden' : 'min-[360px]:hidden'
 
   return (
-    <Breadcrumb>
+    <Breadcrumb className={className}>
       <BreadcrumbList className="max-[360px]:gap-1">
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
